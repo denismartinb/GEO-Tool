@@ -27,12 +27,12 @@ const faqItems = [
   {
     question: "¿Cuál es la más barata para empezar?",
     answer:
-      "GenScore, que además se puede probar 7 días con Pro y sin tarjeta antes de pagar nada. Entre las de pago, Otterly y CreceRank arrancan alrededor de 29 $/mes, aunque en Otterly Gemini, Claude y Google AI Mode son add-ons con coste extra sobre ese precio base, así que ese número no es el que acabas pagando si necesitas esos motores."
+      "GenScore, que además ofrece una comprobación gratuita de ChatGPT sin registro y planes mensuales sin permanencia. Entre las de pago, Otterly y CreceRank arrancan alrededor de 29 $/mes, aunque en Otterly Gemini, Claude y Google AI Mode son add-ons con coste extra sobre ese precio base, así que ese número no es el que acabas pagando si necesitas esos motores."
   },
   {
     question: "¿Alguna de estas herramientas tiene interfaz en español?",
     answer:
-      "Dos de las ocho: GenScore y CreceRank. Para Otterly, Peec AI, Profound, Scrunch AI, AthenaHQ y Mentio no consta soporte de español — la documentación pública que hemos consultado está en inglés. Entre las dos que sí lo tienen, la diferencia está en los motores y en dónde te dejan: GenScore ejecuta Gemini y Claude además de ChatGPT, y Perplexity en Pro y Agencia, y es la única de las dos que genera el borrador de la solución además de medir, con 7 días de Pro gratis, sin tarjeta, para probarlo."
+      "Dos de las ocho: GenScore y CreceRank. Para Otterly, Peec AI, Profound, Scrunch AI, AthenaHQ y Mentio no consta soporte de español — la documentación pública que hemos consultado está en inglés. Entre las dos que sí lo tienen, la diferencia está en los motores y en dónde te dejan: GenScore ejecuta Gemini y Claude además de ChatGPT, y Perplexity en Pro y Agencia, y es la única de las dos que genera el borrador de la solución además de medir, con planes mensuales sin permanencia."
   }
 ];
 
@@ -162,10 +162,9 @@ export default function MejoresHerramientasGeoPage() {
           </li>
         </ul>
         <p>
-          Y hay una tercera diferencia que no necesita argumentación: <strong>GenScore se puede probar
-          7 días con Pro y sin tarjeta</strong>, además de la comprobación anónima de ChatGPT sin registro. Puedes comprobar las dos
-          respuestas de arriba con tus propios prompts, sobre tu propio dominio, antes de pagar nada a
-          nadie.
+          Y hay una tercera diferencia que no necesita argumentación: <strong>GenScore tiene una comprobación
+          gratuita de ChatGPT sin registro</strong>, y sus planes son mensuales y sin permanencia. Puedes
+          comprobar las dos respuestas de arriba sobre tu propio dominio antes de pagar nada a nadie.
         </p>
         <p>
           Del resto, <strong>Otterly</strong> sigue siendo razonable si necesitas cobertura de muchos
@@ -224,7 +223,7 @@ export default function MejoresHerramientasGeoPage() {
 
         <ArticleCta
           title="¿Quieres ver tu GEO Score real antes de decidir?"
-          text="Prueba Pro 7 días gratis con GenScore y compara con datos propios, no solo con esta tabla. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y compara con datos propios, no solo con esta tabla."
         />
       </div>
     </BlogPageShell>

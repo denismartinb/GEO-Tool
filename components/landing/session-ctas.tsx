@@ -121,8 +121,8 @@ export function PromoStrip() {
     <div className="lp-promo">
       <span className="lp-promo-track">
         <span className={"lp-promo-row a" + (showFounder ? "" : " solo")}>
-          <span className="lp-promo-pill">Gratis</span>
-          <span>7 días de Pro</span>
+          <span className="lp-promo-pill">Mensual</span>
+          <span>Sin permanencia</span>
         </span>
         {showFounder ? (
           <>
@@ -157,7 +157,7 @@ export function RecommendationsCta() {
   }
   return (
     <Link href="/signup" className="btn btn-primary mt24">
-      Empieza gratis <Icon name="arrRight" size={15} />
+      Empezar <Icon name="arrRight" size={15} />
     </Link>
   );
 }
@@ -208,12 +208,12 @@ export function HomeCtaBand() {
       <h2 className="lp-h2">Averigua qué dice la IA de ti <br />ahora mismo</h2>
       <p className="lp-sec-sub">
         Escribe tu dominio y lanza tu primer escaneo completo: preguntas reales de tu categoría
-        en ChatGPT, Gemini, Claude y Perplexity, con 7 días de Pro gratis.
+        en ChatGPT, Gemini, Claude y Perplexity.
       </p>
       <div className="lp-close-field">
         <HeroDomainField withEngines={false} />
         <div className="lp-hero-note">
-          <span>Sin tarjeta</span>
+          <span>Sin permanencia</span>
           <span className="dot" aria-hidden="true" />
           <span>Sin llamada de ventas</span>
         </div>

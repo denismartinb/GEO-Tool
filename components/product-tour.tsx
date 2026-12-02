@@ -1118,7 +1118,7 @@ export function ProductTour({
         </button>
         {isLast && ctaHref ? (
           <a className="pt-btn pt-primary" href={ctaHref}>
-            Prueba gratis
+            Empezar
           </a>
         ) : (
           <button

@@ -70,7 +70,7 @@ export const OTTERLY_STRENGTHS: { claim: string; context: string }[] = [
   {
     claim: "Usuarios ilimitados ya en el plan de 29 $/mes.",
     context:
-      "Con quince prompts incluidos. Es decir: todo el equipo puede entrar a mirar la misma muestra de quince consultas. En GenScore los usuarios ilimitados llegan desde Starter, pero la prueba de 7 días de Pro ya escanea de verdad, con los cuatro motores."
+      "Con quince prompts incluidos. Es decir: todo el equipo puede entrar a mirar la misma muestra de quince consultas. En GenScore los usuarios ilimitados llegan desde Starter, y Pro escanea con los cuatro motores."
   },
   {
     claim: "Seguimiento en más de 50 mercados.",
@@ -85,7 +85,7 @@ export const OTTERLY_STRENGTHS: { claim: string; context: string }[] = [
   {
     claim: "El precio de entrada de pago más bajo de la categoría.",
     context:
-      `De pago. GenScore arranca en ${STARTER_PRICE} €/mes y deja medir 7 días con Pro sin tarjeta, así que la comparación de entrada es 29 $ contra ${STARTER_PRICE} € más una prueba completa antes de decidir si pagas.`
+      `De pago. GenScore arranca en ${STARTER_PRICE} €/mes, mensual y sin permanencia, así que la comparación de entrada es 29 $ contra ${STARTER_PRICE} € con los tres motores principales incluidos.`
   }
 ];
 
@@ -158,7 +158,7 @@ export const ALTERNATIVES: Alternative[] = [
     oneLiner:
       "Mide cómo apareces en ChatGPT, Gemini, Claude y Perplexity (este, en Pro y Agencia), y genera el borrador de la solución (FAQ, datos estructurados, briefs) desde el plan Pro.",
     pricingNote:
-      `7 días de Pro gratis sin tarjeta; Pro ${PRO_PRICE} €/mes con ~100 prompts — el escalón comparable al Standard de 189 $ de Otterly, sin add-ons por motor.`,
+      `Sin permanencia; Pro ${PRO_PRICE} €/mes con ~100 prompts — el escalón comparable al Standard de 189 $ de Otterly, sin add-ons por motor.`,
     spanishSupport: "Sí, nativo — interfaz y soporte en castellano.",
     tradeoff:
       "No ejecuta Copilot ni AI Overviews (sí ChatGPT, Gemini y Claude en todos los planes de pago, sin add-ons, y Perplexity en Pro y Agencia) y no desglosa la puntuación por país. Si tu negocio se juega en comparar mercados uno a uno, esa pieza concreta la cubre mejor Otterly.",

@@ -4,6 +4,8 @@ import { getUsageSummary, resolvePlan } from "@/lib/billing";
 import { resolveScanProvidersForPlan } from "@/lib/scan/providers";
 import { consoleMetadata } from "@/lib/seo/console-metadata";
 import { isWellFormedDomain } from "@/lib/projects/project-form";
+import { redirect } from "next/navigation";
+import { CHOOSE_PLAN_PATH, needsPlanChoice } from "@/lib/billing/choose-plan";
 import { createProject, generateMorePrompts, suggestProjectSetup } from "../actions";
 
 // COMPETITOR-GROUNDING-1: suggestProjectSetup/createProject now fetch the
@@ -31,12 +33,14 @@ export default async function NewProjectPage({ searchParams }: { searchParams: P
   // suggestion calls (lib/llm/gemini.ts) for a domain that createProject
   // would reject anyway.
   const usage = await getUsageSummary();
-  // TRIAL-ONLY-1: sin plan (prueba terminada) la cuenta es de solo lectura y
+  // NO-TRIAL-1 (log §476): a new account without a plan pays before it adds a domain.
+  if (needsPlanChoice(usage)) redirect(CHOOSE_PLAN_PATH);
+  // TRIAL-ONLY-1: sin plan (prueba antigua terminada o suscripción cancelada) la cuenta es de solo lectura y
   // no puede añadir dominios, tenga los que tenga.
   const readOnly = usage.planId === "free";
   const atProjectLimit = readOnly || usage.projectCount >= usage.projectCap;
   const limitMessage = readOnly
-    ? "Tu prueba de Pro ha terminado. Elige un plan en Ajustes para añadir dominios y volver a escanear."
+    ? "Tu cuenta no tiene un plan activo. Elige un plan en Ajustes para añadir dominios y volver a escanear."
     : errorMessages.project_limit_reached;
 
   // The engines this account's first scan will really run (Perplexity only on

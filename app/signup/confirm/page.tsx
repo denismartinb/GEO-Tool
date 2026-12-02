@@ -35,7 +35,7 @@ export default async function SignupConfirmPage({
       <AuthHead title="Confirma tu email">
         {email ? (
           <>
-            Te hemos enviado un enlace a <b>{email}</b>. Ábrelo para activar tu cuenta y empezar tu prueba de Pro.
+            Te hemos enviado un enlace a <b>{email}</b>. Ábrelo para activar tu cuenta y elegir tu plan.
           </>
         ) : (
           <>Te hemos enviado un enlace por email. Ábrelo para activar tu cuenta.</>

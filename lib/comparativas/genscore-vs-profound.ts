@@ -40,21 +40,21 @@ export const COMPARISON_ROWS: {
 }[] = [
   {
     label: "Precio de entrada",
-    genscore: `Precio público desde ${STARTER_PRICE} €/mes, con 7 días de Pro gratis y sin tarjeta para probar`,
+    genscore: `Precio público desde ${STARTER_PRICE} €/mes, mensual y sin permanencia`,
     profound:
       "Sin precio público: su web ofrece una prueba gratuita de 7 días y un plan Enterprise a medida. Según GEO Toolbox (tercero, comprobado el 28-09-2026), los planes de entrada de 99 y 399 $/mes que aún citan muchas reseñas se retiraron a mediados de septiembre de 2026",
     genscoreWins: true
   },
   {
     label: "Motores de IA cubiertos",
-    genscore: "4 en Pro, Agencia y la prueba de Pro (ChatGPT, Gemini, Claude y Perplexity); 3 en Starter",
+    genscore: "4 en Pro y Agencia (ChatGPT, Gemini, Claude y Perplexity); 3 en Starter",
     profound:
       "Hasta 9 motores en Enterprise (entre ellos Perplexity, Microsoft Copilot, Google AI Mode y Claude); la prueba gratuita cubre 3: ChatGPT, Gemini y AI Overviews",
     profoundWins: true
   },
   {
     label: "A quién se dirige",
-    genscore: "Desde autónomos y pymes hasta agencias — la prueba de 7 días no exige ni tarjeta ni contacto con ventas",
+    genscore: "Desde autónomos y pymes hasta agencias — se contrata en línea, sin permanencia ni contacto con ventas",
     profound: "Explícitamente mid-market y enterprise (50-1.000+ empleados); reseñas independientes señalan que \"el coste por cliente rara vez sale a cuenta\" para agencias pequeñas o pymes",
     profoundWins: true
   },

@@ -30138,3 +30138,25 @@ Pasada de la rutina de blog. Artículo `agentes-de-ia-que-visitan-tu-web` (clust
 - Técnica: sin cambio, la foto existe sólo si la auditoría terminó.
 - Textos: ninguno dice la frecuencia. «tras/después de cada escaneo» se quita de la tarjeta agéntica de Visión general (Starter), del comprobador público, del vacío de «Visibilidad en agentes», de dos vacíos de Auditoría técnica («en cuanto termina el escaneo», que habla del primero) y de ocho artículos del blog («se hace sola»). Sólo quedan en `/debug` (operador).
 - `/admin`: el coste estimado cuenta como mucho 30/7 auditorías de cobertura al mes (`cost-model.ts`).
+
+## §476 NO-TRIAL-1: sin prueba de 7 días; para usar la consola hay que contratar (2026-12-02)
+
+**Qué pidió Denis.** «A partir de ahora ya no quiero dar 7 días gratis. Quiero mantener las promociones que tenemos pero sin trial. El cliente tiene que contratar la herramienta para usarla. Dejamos únicamente el comprobador gratis que está en abierto.» Excepción explícita a la congelación de textos (`product-copy-freeze-2026-10-10`). Propuesta visual aprobada antes de implementar: https://claude.ai/artifact/Js8qTYcjtBPc5CiyQTd92h.
+
+**Cuentas en prueba ese día.** Denis eligió la opción A: se respetan hasta su fecha. La migración sólo sustituye el disparador de alta, no toca ningún perfil, y los correos de ciclo de vida, los avisos de cuenta («Tu cuenta») y el texto de la prueba siguen hablando de su prueba hasta que termine.
+
+**Qué se decidió (código).**
+- Migración `0050_signup_without_trial.sql` (a mano en Supabase, el mismo día del merge): `handle_new_user` crea el perfil con `current_plan = 'free'` y `trial_ends_at = null`. Hasta aplicarla, las altas siguen recibiendo la prueba de 0017 y el código funciona con las dos.
+- Flujo nuevo: registro → confirmación → «Elige tu plan» (`/dashboard/elegir-plan`, pantalla completa sin marco, Starter y Pro con precio fundador si Stripe lo confirma, Agencia a `/demo`) → Stripe Checkout (`createCheckoutSession(plan, "onboarding")`, vuelve a la misma pantalla) → «Ya tienes GenScore X» → asistente de nuevo dominio. Mientras el webhook no llega, «Activando tu plan…» con el mismo sondeo que Ajustes.
+- La puerta es `needsPlanChoice` (`lib/billing/choose-plan.ts`): plan efectivo `free` y cero proyectos. La aplican `/dashboard` y `/dashboard/projects/new` con una redirección; no el layout, que no conoce la ruta. Una cuenta `free` con datos (prueba terminada o suscripción cancelada) sigue en solo lectura como en §243.
+- `/signup?plan=starter|pro` recuerda el plan (`lib/onboarding/pending-plan.ts`, `localStorage`, como el dominio pendiente) y la pantalla de elegir plan lo preselecciona.
+- «Prueba terminada» pasa a «Sin plan activo» en la franja, el aviso de primera entrada y la tarjeta del menú (`showsNoPlanPieces`), y en el MCP.
+- Bienvenida: «Bienvenido a GenScore: elige tu plan y empieza», botón a «Elige tu plan» (que manda a la consola a quien ya tiene plan, así que una prueba antigua no se queda sin salida). Aviso al operador de alta pendiente: «Sin plan hasta que contrate».
+
+**Textos.** Se quitan «7 días gratis», «Probar Pro gratis» y «sin tarjeta» referidos a GenScore en portada, cabecera («Prueba gratis» → «Empezar»), `/precios` y su FAQ y JSON-LD, docs, `/que-es-genscore`, `/sobre-genscore`, `/afiliados`, `/geo`, `/terminos`, `/demo`, `/comercio-agentico`, comprobadores, comparativas (los datos de prueba de los competidores se quedan), los CTA de 33 artículos del blog, `llms.txt`, `llms-full.txt`, MCP (`que_es_genscore` y el gancho de Claude), extensión (1.5.4) y plugin de WordPress (texto de «Analizar» y readme). «Sin tarjeta» se queda donde es cierto: el comprobador gratuito y el informe gratis. Lo vigila `tests/no-trial-copy.test.ts`.
+
+**Lo que no cambia.** Promociones (precio fundador y afiliados), `/gratis/informe-geo` (recomendación aceptada), y dentro de la app de Android no se vende: una cuenta sin plan ve «Esta cuenta todavía no tiene un plan activo», sin precios ni enlace de pago (§381).
+
+**Regla de premisa.** No se retira ningún camino de recuperación: quien no paga ve «Elige tu plan» con su salida a Stripe, a `/demo` o a cerrar sesión; quien cancela en Stripe vuelve a la misma pantalla con «No se ha hecho ningún cargo».
+
+**Pendiente.** Denis: aplicar 0050 el día del merge; subir la extensión 1.5.4 (Chrome y Edge) y la ficha de la tienda; el próximo zip del plugin lleva el texto nuevo. Propuestos y sin hacer: correo a quien se registra y no contrata, y reordenar el embudo de `/admin/panel` (registro → checkout → pago).

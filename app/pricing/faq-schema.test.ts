@@ -36,6 +36,8 @@ describe("FAQ schema de /precios", () => {
   it("no anuncia que la facturación está pendiente ni una prueba sin fin", () => {
     const text = PLAN_FAQ.map((f) => f.a).join(" ");
     expect(text).not.toMatch(/facturación real|lancemos la facturación|límite de tiempo automático/);
-    expect(text).toMatch(/7 días/);
+    // NO-TRIAL-1 (log §476): ya no hay prueba; el FAQ dice que se paga desde el primer día.
+    expect(text).not.toMatch(/7 días/);
+    expect(text).toMatch(/sin permanencia/);
   });
 });

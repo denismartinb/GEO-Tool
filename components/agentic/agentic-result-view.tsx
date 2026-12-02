@@ -297,9 +297,9 @@ export function AgenticResultView({
 
       <div className="ca-res-cta">
         <h3>Optimiza el comercio agéntico de tu web</h3>
-        <p>Prueba GenScore Pro gratis durante 7 días, sin tarjeta, y prepara tu tienda para los agentes que ya compran.</p>
-        <Link className="ca-res-cta-btn" href="/signup">
-          Empezar gratis con Pro
+        <p>Contrata GenScore Pro, mensual y sin permanencia, y prepara tu tienda para los agentes que ya compran.</p>
+        <Link className="ca-res-cta-btn" href="/signup?plan=pro">
+          Empezar con Pro
         </Link>
         <small>La auditoría agéntica ya está en la consola de Pro.</small>
       </div>

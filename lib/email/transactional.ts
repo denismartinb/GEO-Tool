@@ -4,7 +4,6 @@ import { getResendClient, getEmailFromAddress } from "@/lib/email/resend";
 import { emailKindTags, type EmailKind } from "@/lib/email/kinds";
 import { CATEGORY_COPY, type OptionalEmailCategory } from "@/lib/email/categories";
 import { buildUnsubscribeLinks } from "@/lib/email/unsubscribe";
-import { isLifecycleEmailEnabled } from "@/lib/email/lifecycle/flag";
 import { SUPPORT_EMAIL } from "@/lib/support";
 import { CHROME_WEB_STORE_URL } from "@/lib/blog/chrome-extension";
 
@@ -311,45 +310,35 @@ export function checklist(items: Array<{ state: "done" | "now" | "next"; text: s
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:22px 0 4px;background:#F7F8FB;border:1px solid #E7EAF0;border-radius:14px;"><tr><td style="padding:8px 18px;">${rows}</td></tr></table>`;
 }
 
-const TRIAL_LENGTH_MS = 7 * 24 * 60 * 60 * 1000; // handle_new_user(): interval '7 days' (0017)
-const welcomeDate = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", timeZone: "Europe/Madrid" });
-
 /**
- * LIFECYCLE-TRIAL-1 (log §233): the approved welcome — three numbered steps,
- * one CTA that says exactly what it does, and the trial's real end date.
- *
- * It goes out at the moment of sign-up, before any domain exists, so "Añadir
- * mi dominio" is always the right next step when it is read. The line that
- * promises a warning before the trial ends is only written while the trial
- * emails are actually switched on (`isLifecycleEmailEnabled`): the previous
- * copy promised "Te avisaremos antes" with nothing behind it.
+ * NO-TRIAL-1 (log §476): the welcome no longer opens a trial. It goes out at
+ * sign-up, before any plan or domain exists, so the one next step is choosing
+ * a plan. The button lands on «Elige tu plan», which sends an account that
+ * already has a plan (an old trial, or a payment made before the email is
+ * read) straight on to the console, so the link is never a dead end.
  */
-export async function sendWelcomeEmail(to: string, now: Date = new Date()): Promise<void> {
-  const endLabel = welcomeDate.format(new Date(now.getTime() + TRIAL_LENGTH_MS));
-  const closing = isLifecycleEmailEnabled()
-    ? `Tu prueba termina el ${endLabel}. Te avisaremos el día antes y no se te cobra nada de forma automática.`
-    : `Tu prueba termina el ${endLabel}. No se te cobra nada de forma automática.`;
+export async function sendWelcomeEmail(to: string): Promise<void> {
   await sendEmail(
     "welcome",
     to,
-    "Bienvenido a GenScore — tu prueba de Pro ya está activa",
+    "Bienvenido a GenScore: elige tu plan y empieza",
     wrap(
       `
-      ${eyebrow("Tu prueba Pro · 7 días")}
+      ${eyebrow("Tu cuenta está lista")}
       ${heading("En 5 minutos sabrás si la IA te recomienda")}
       ${paragraph(
-        `Tu cuenta tiene acceso completo a <b style="color:#0B1426;">Pro</b> hasta el <b style="color:#0B1426;">${endLabel}</b>, sin tarjeta. Tres pasos y verás qué dicen de ti ChatGPT, Gemini, Claude y Perplexity, y a qué competidores recomiendan en tu lugar.`
+        "Tres pasos y verás qué dicen de ti ChatGPT, Gemini, Claude y Perplexity, y a qué competidores recomiendan en tu lugar."
       )}
       ${checklist([
         { state: "done", text: "Crear tu cuenta" },
-        { state: "now", text: "Añadir tu dominio", hint: "Te sugerimos competidores y preguntas automáticamente." },
-        { state: "next", text: "Lanzar tu primer escaneo", hint: "Tarda unos minutos. Te avisamos al terminar." }
+        { state: "now", text: "Elegir tu plan", hint: "Pago mensual, sin permanencia." },
+        { state: "next", text: "Añadir tu dominio y lanzar el primer escaneo", hint: "Te sugerimos competidores y preguntas automáticamente." }
       ])}
-      ${button("https://www.genscore.es/dashboard/projects/new", "Añadir mi dominio")}
-      ${subtext(closing)}
+      ${button("https://www.genscore.es/dashboard/elegir-plan", "Elegir mi plan")}
+      ${subtext("Puedes cancelar cuando quieras desde Ajustes.")}
       ${extensionPostscript("welcome")}
     `,
-      { preheader: "3 pasos y 5 minutos para ver si ChatGPT, Gemini, Claude y Perplexity te recomiendan." }
+      { preheader: "Elige tu plan y en 5 minutos verás si ChatGPT, Gemini, Claude y Perplexity te recomiendan." }
     )
   );
 }
@@ -1040,7 +1029,7 @@ export async function sendNewSignupOpsAlertEmail(input: {
   const methodLabel = input.method === "google" ? "Google OAuth" : "Email y contraseña";
   const pending = input.status === "pending";
   const planLabel = pending
-    ? "Prueba de Pro al confirmar el email"
+    ? "Sin plan hasta que contrate"
     : input.trialEndsAt
       ? `${input.planId} · prueba hasta ${new Date(input.trialEndsAt).toISOString().slice(0, 10)}`
       : input.planId;

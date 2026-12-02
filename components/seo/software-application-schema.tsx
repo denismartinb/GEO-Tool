@@ -82,7 +82,7 @@ export function SoftwareApplicationSchema({ withPlanOffers = false }: { withPlan
       "@type": "Offer",
       price: String(STARTER_PRICE),
       priceCurrency: "EUR",
-      description: "Desde el plan Starter, mensual. Todas las cuentas empiezan con 7 días de Pro gratis, sin tarjeta."
+      description: "Desde el plan Starter, mensual, sin permanencia."
     }
   };
 

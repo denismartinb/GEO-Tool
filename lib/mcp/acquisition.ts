@@ -31,13 +31,13 @@ function longDate(iso: string | null): string | null {
 
 /**
  * The line that invites an anonymous person to measure their own brand.
- * Claude may say the trial; ChatGPT may not.
+ * Claude may say the plans are monthly; ChatGPT may not (NO-TRIAL-1: there is no trial).
  */
 export function measureHook(base: string, profile: McpProfile, campaign: string, domain?: string | null): string {
   const url = signupUrl(base, profile, campaign, domain);
   const who = domain ? domain : "tu marca";
   const what = `GenScore mide si ChatGPT, Gemini, Claude y Perplexity nombran a ${who} cuando tus clientes preguntan por lo que vendes, frente a tus competidores, y te dice qué hacer para salir más`;
-  return profile === "claude" ? `${what}. Pruébalo 7 días gratis, sin tarjeta: ${url}` : `${what}: ${url}`;
+  return profile === "claude" ? `${what}. Planes mensuales, sin permanencia: ${url}` : `${what}: ${url}`;
 }
 
 export function formatGuides(input: {
@@ -123,7 +123,7 @@ export function formatAboutGenScore(input: {
     if (input.offer && input.offer.remaining > 0 && input.offer.planIds.length) {
       lines.push(`Quedan ${input.offer.remaining} cuentas con precio fundador.`);
     }
-    lines.push("Todos los planes empiezan con 7 días de Pro gratis, sin tarjeta. Si no contratas, no se cobra nada.");
+    lines.push("Para usar GenScore hay que contratar un plan: pago mensual, sin permanencia. La comprobación de ChatGPT en genscore.es es gratuita y sin registro.");
     lines.push("", `Planes en detalle: ${pricing}`);
     if (!input.signedIn) lines.push(`Crear cuenta: ${signup}`);
     structured.plans = SELLABLE_PLANS.map((p) => ({

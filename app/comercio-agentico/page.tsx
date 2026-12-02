@@ -340,7 +340,7 @@ export default function AgenticCommercePage() {
         <section className="ca-sec ca-sec-tight">
           <div className="ca-cta-band">
             <h2 className="ca-h2 ca-cta-h">¿Los agentes pueden comprar en tu web?</h2>
-            <p className="ca-sub">Compruébalo gratis. Y si quieres saber si la IA te nombra, prueba Pro 7 días, sin tarjeta.</p>
+            <p className="ca-sub">Compruébalo gratis. Y si quieres saber si la IA te nombra, GenScore Pro lo mide en ChatGPT, Gemini, Claude y Perplexity.</p>
             <a className="ca-nbtn ca-pri" href="#comprobar">
               Comprobar mi tienda
             </a>

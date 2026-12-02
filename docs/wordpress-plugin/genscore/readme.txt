@@ -56,7 +56,7 @@ A technically optimized site is the start, not the result. Whether the AI recomm
 * **Competitors** that appear before you, and which of your pages the engines cite.
 * **SEO health and agentic audit** of your whole domain, and Google Search Console data.
 
-Connect it from the plugin with «Conectar con GenScore»: read-only, approved on genscore.es, and «Desconectar» removes the access. New accounts start with a 7-day Pro trial, no card required.
+Connect it from the plugin with «Conectar con GenScore»: read-only, approved on genscore.es, and «Desconectar» removes the access. GenScore plans are monthly, with no minimum term.
 
 = Who it is for =
 

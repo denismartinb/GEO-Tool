@@ -57,7 +57,7 @@ export default function GenscoreVsRankscalePage() {
       <div className="blog-body">
         <KeyTakeaway label="En dos frases">
           RankScale cubre muchos más motores y regiones, y tiene un plan de entrada más barato con pago
-          anual. GenScore está en castellano, se prueba 7 días con Pro y sin tarjeta, y convierte lo que
+          anual. GenScore está en castellano, es mensual y sin permanencia, y convierte lo que
           detecta en acciones concretas para tu web.
         </KeyTakeaway>
 
@@ -103,7 +103,7 @@ export default function GenscoreVsRankscalePage() {
         </Verdict>
 
         <Verdict title="Cuándo elegir GenScore" badge="Cuándo elegir GenScore">
-          Si trabajas en castellano, quieres probar sin tarjeta y buscas que la herramienta te diga qué
+          Si trabajas en castellano, quieres pagar mes a mes sin permanencia y buscas que la herramienta te diga qué
           cambiar en tu web, con borradores de FAQ, schema y briefs desde Pro, GenScore está pensado para eso.
         </Verdict>
 
@@ -127,7 +127,7 @@ export default function GenscoreVsRankscalePage() {
 
         <ArticleCta
           title="¿Cuánto te cuesta de verdad no saberlo?"
-          text="Prueba Pro 7 días gratis y mide tu visibilidad real en ChatGPT, Gemini y Claude. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y, con GenScore Pro, mide tu visibilidad real en ChatGPT, Gemini, Claude y Perplexity."
         />
       </div>
     </BlogPageShell>

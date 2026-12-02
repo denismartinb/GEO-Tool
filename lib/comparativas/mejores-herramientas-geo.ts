@@ -81,13 +81,13 @@ export const TOOLS: ToolProfile[] = [
     name: "GenScore",
     url: "https://www.genscore.es",
     oneLiner:
-      "Mide y mejora cómo aparece tu marca en respuestas de ChatGPT, Gemini, Claude y Perplexity (este, en Pro y Agencia), con 7 días de Pro gratis, sin tarjeta.",
+      "Mide y mejora cómo aparece tu marca en respuestas de ChatGPT, Gemini, Claude y Perplexity (este, en Pro y Agencia), con planes mensuales sin permanencia.",
     distinctiveFeature:
       "La única de esta lista que redacta el borrador de la solución sin un contrato Enterprise: genera recomendaciones con evidencia y un solucionador que redacta el borrador (FAQ, schema, briefs) desde el plan Pro.",
-    pricingNote: `Planes desde ${STARTER_PRICE} €/mes, con 7 días de Pro gratis y sin tarjeta.`,
+    pricingNote: `Planes desde ${STARTER_PRICE} €/mes, mensuales y sin permanencia.`,
     spanishSupport: "Sí, nativo — interfaz y soporte en castellano.",
     bestFor:
-      "Equipos hispanohablantes que quieren probar sin tarjeta y que la herramienta no solo señale el problema, sino que proponga la solución."
+      "Equipos hispanohablantes que quieren pagar mes a mes y que la herramienta no solo señale el problema, sino que proponga la solución."
   },
   {
     slug: "otterly",
@@ -116,7 +116,7 @@ export const TOOLS: ToolProfile[] = [
     bestFor:
       "Equipos con foco en LATAM que necesiten seguimiento por dominios locales país a país y prioricen la cobertura de AI Overviews sobre la de Gemini y Claude.",
     context:
-      "Es la comparación más directa de esta lista para un equipo hispanohablante, así que conviene mirar dos cosas concretas antes de decidir. La primera es el conjunto de motores: la elección real es AI Overviews (CreceRank) frente a Gemini y Claude (GenScore), con Perplexity en las dos (en GenScore, desde Pro), y depende de dónde pregunten tus clientes, no de cuál suena mejor. La segunda es dónde te deja cada una: CreceRank prioriza accionables en español, y GenScore además redacta el borrador — FAQ, datos estructurados y briefs — desde el plan Pro. Y para probarlo, GenScore se puede probar 7 días con Pro y sin tarjeta, además de la comprobación anónima de ChatGPT sin registro."
+      "Es la comparación más directa de esta lista para un equipo hispanohablante, así que conviene mirar dos cosas concretas antes de decidir. La primera es el conjunto de motores: la elección real es AI Overviews (CreceRank) frente a Gemini y Claude (GenScore), con Perplexity en las dos (en GenScore, desde Pro), y depende de dónde pregunten tus clientes, no de cuál suena mejor. La segunda es dónde te deja cada una: CreceRank prioriza accionables en español, y GenScore además redacta el borrador — FAQ, datos estructurados y briefs — desde el plan Pro. Y para empezar, GenScore tiene la comprobación anónima de ChatGPT sin registro y planes mensuales sin permanencia."
   },
   {
     slug: "mentio",

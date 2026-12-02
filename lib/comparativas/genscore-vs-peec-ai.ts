@@ -33,7 +33,7 @@ export const COMPARISON_ROWS: {
 }[] = [
   {
     label: "Precio de entrada",
-    genscore: `Desde ${STARTER_PRICE} €/mes, con 7 días de Pro gratis y sin tarjeta para probar`,
+    genscore: `Desde ${STARTER_PRICE} €/mes, mensual y sin permanencia`,
     peec:
       "Su web no publica importes. Orientativo, según PricingSaaS (último visto el 14-09-2026): desde unos 80 $/mes con facturación anual",
     genscoreWins: true

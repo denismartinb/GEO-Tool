@@ -63,7 +63,7 @@ Inicia sesión en genscore.es y el panel enseña la visión general de tu domini
 • Salud SEO y comercio agéntico de tu web.
 • Tu plan de la semana: las acciones que más te suben, en el orden en que conviene hacerlas.
 Mientras estás en la consola, el panel sigue al dominio que tengas seleccionado.
-¿No tienes cuenta? Prueba Pro 7 días gratis, sin tarjeta.
+¿No tienes cuenta? Créala en genscore.es: planes mensuales, sin permanencia.
 
 PARA QUIÉN
 • Responsables de marketing y SEO que quieren saber si su web está lista para la búsqueda con IA.
@@ -195,7 +195,7 @@ La tienda ordena por relevancia, instalaciones recientes, valoración y retenci�
    - Tras la tercera revisión con una mejora real de la nota, una invitación discreta a valorarla.
    - Nunca más de una vez, y nunca antes del primer uso.
    - Lo propongo para la versión pública. No está construido.
-6. **Medición en PostHog:** instalación → primera revisión → Login → prueba de Pro. Con eso sabremos si el objetivo de un cliente de pago va por buen camino.
+6. **Medición en PostHog:** instalación → primera revisión → Login → plan contratado. Con eso sabremos si el objetivo de un cliente de pago va por buen camino.
 
 ## 8. Lo que necesito de ti para el paso 03
 

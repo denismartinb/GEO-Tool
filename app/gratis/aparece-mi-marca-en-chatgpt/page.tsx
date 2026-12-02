@@ -60,7 +60,7 @@ const FAQ_ITEMS: { question: string; answer: string; link?: { href: string; labe
   {
     question: "¿Comprobáis también Gemini y Claude?",
     answer:
-      "La comprobación gratis pregunta a ChatGPT. El escaneo completo, incluido en los 7 días de Pro, cubre además Gemini y Claude."
+      "La comprobación gratis pregunta a ChatGPT. El escaneo completo de GenScore cubre además Gemini, Claude y Perplexity (en Pro y Agencia)."
   },
   {
     question: "¿Qué otras herramientas gratis hay para medir la visibilidad en IA?",
@@ -94,7 +94,7 @@ const COMPARISON: [string, string, string][] = [
     "Respuesta, marcas y fuentes",
     "Puntuación GEO, competidores, fuentes citadas, auditoría de tu web y plan de acción"
   ],
-  ["Registro", "No hace falta", "Cuenta sin tarjeta"]
+  ["Registro", "No hace falta", "Cuenta con plan, sin permanencia"]
 ];
 
 const NEXT_LINKS = [
@@ -237,7 +237,7 @@ export default function FreeCheckerPage() {
                       <td />
                       <th scope="col">Comprobación gratis</th>
                       <th scope="col" className="fcp-table-pro">
-                        Escaneo completo (7 días de Pro gratis)
+                        Escaneo completo (con plan)
                       </th>
                     </tr>
                   </thead>
@@ -261,7 +261,7 @@ export default function FreeCheckerPage() {
                     </ul>
                   </div>
                   <div className="fcp-plan fcp-plan-pro">
-                    <p className="fcp-plan-name">Escaneo completo · 7 días de Pro gratis</p>
+                    <p className="fcp-plan-name">Escaneo completo · con plan</p>
                     <ul>
                       {COMPARISON.map(([row, , full]) => (
                         <li key={row}>{full}</li>
@@ -270,7 +270,7 @@ export default function FreeCheckerPage() {
                   </div>
                 </div>
                 <Link className="fcp-cta" href={SIGNUP_HREF}>
-                  Empezar los 7 días de Pro
+                  Empezar
                 </Link>
               </section>
 

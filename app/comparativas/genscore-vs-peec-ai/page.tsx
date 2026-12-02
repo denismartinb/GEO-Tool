@@ -101,7 +101,7 @@ export default function GenscoreVsPeecAiPage() {
 
         <Verdict title="Cuándo elegir GenScore" badge="Cuándo elegir GenScore">
           Si operas principalmente en España o LATAM y quieres el producto en tu idioma, si quieres
-          empezar sin tarjeta y sin pagar un extra por los motores principales, o si lo que
+          pagar mes a mes, sin permanencia y sin pagar un extra por los motores principales, o si lo que
           necesitas no es solo una lista priorizada de oportunidades sino contenido ya generado y listo
           para publicar (FAQ, schema, briefs), GenScore está construido específicamente para eso.
         </Verdict>
@@ -137,7 +137,7 @@ export default function GenscoreVsPeecAiPage() {
 
         <ArticleCta
           title="¿Cuánto te cuesta de verdad no saberlo?"
-          text="Prueba Pro 7 días gratis y compara tu visibilidad real, sin pagar complementos por motor. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y, con GenScore Pro, mide tu visibilidad real sin pagar complementos por motor."
         />
       </div>
     </BlogPageShell>

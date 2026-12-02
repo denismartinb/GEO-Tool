@@ -51,7 +51,7 @@ export default function GenscoreVsProfoundPage() {
           Profound es una plataforma de visibilidad en IA bien financiada y dirigida a mid-market y
           grandes empresas, con hasta nueve motores y creación de contenido en su plan Enterprise — pero
           sin precio público, sin que conste un producto en castellano y sin presencia conocida en el
-          mercado hispanohablante. GenScore se prueba 7 días con Pro, sin tarjeta y sin hablar con nadie
+          mercado hispanohablante. GenScore se contrata en línea, mes a mes y sin hablar con nadie
           de ventas, cubre ChatGPT, Gemini, Claude y Perplexity (este, en Pro y Agencia) y
           convierte lo que detecta en acciones concretas desde el plan Pro, sin un contrato Enterprise.
         </KeyTakeaway>
@@ -102,7 +102,7 @@ export default function GenscoreVsProfoundPage() {
 
         <Verdict title="Cuándo elegir GenScore" badge="Cuándo elegir GenScore">
           Si operas en España o LATAM y quieres el producto en tu idioma, si prefieres ver un precio
-          antes de hablar con nadie y probarlo 7 días sin tarjeta, o si lo que necesitas no es solo un
+          antes de hablar con nadie y contratar mes a mes sin permanencia, o si lo que necesitas no es solo un
           panel de analítica sino que te digan qué hacer al respecto (recomendaciones con evidencia y un
           generador de soluciones listas para publicar) sin firmar un contrato Enterprise, GenScore está
           construido específicamente para eso.
@@ -137,7 +137,7 @@ export default function GenscoreVsProfoundPage() {
 
         <ArticleCta
           title="¿Cuánto te cuesta de verdad no saberlo?"
-          text="Prueba Pro 7 días gratis y compara tu visibilidad real, sin hablar con ventas. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y, con GenScore Pro, mide tu visibilidad real sin hablar con ventas."
         />
       </div>
     </BlogPageShell>

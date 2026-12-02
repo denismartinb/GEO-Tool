@@ -61,12 +61,12 @@ export default function PrimerEscaneoPage() {
         </li>
       </ol>
 
-      <h2>Qué incluye la prueba gratuita</h2>
+      <h2>Antes del primer escaneo: elegir plan</h2>
       <p>
-        Toda cuenta nueva empieza con 7 días de Pro completo, sin tarjeta: hasta 5 dominios, los cuatro
-        motores de IA (ChatGPT, Gemini, Claude y Perplexity) y escaneo diario, así que al acabar la prueba ya tienes varios escaneos y la
-        tendencia de tu visibilidad. Si al terminar no contratas un plan, no se te cobra nada: tu cuenta
-        pasa a solo lectura, sigues viendo tus datos y vuelves a escanear en cuanto elijas un plan.
+        Al crear la cuenta eliges plan y pagas con Stripe; después añades tu dominio. Pro incluye hasta 5
+        dominios y los cuatro motores de IA (ChatGPT, Gemini, Claude y Perplexity); Starter, un dominio y tres
+        motores. Los planes son mensuales y sin permanencia: si cancelas, tu cuenta pasa a solo lectura,
+        sigues viendo tus datos y vuelves a escanear en cuanto elijas un plan otra vez.
       </p>
 
       <h2>Preguntas frecuentes</h2>

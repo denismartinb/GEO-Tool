@@ -211,8 +211,8 @@ export async function PricingPage() {
             Analiza tu presencia en IA y amplía prompts, motores y frecuencia a medida que creces.
           </p>
           <div className="lp-hero-note" style={{ marginTop: 22 }}>
-            <span><Icon name="check" size={14} className="text-[var(--pos)]" />7 días de Pro gratis</span>
-            <span><Icon name="check" size={14} className="text-[var(--pos)]" />Sin tarjeta</span>
+            <span><Icon name="check" size={14} className="text-[var(--pos)]" />Pago mensual</span>
+            <span><Icon name="check" size={14} className="text-[var(--pos)]" />Sin permanencia</span>
             <span><Icon name="check" size={14} className="text-[var(--pos)]" /><Link href="/terminos#cancelacion" className="underline underline-offset-2">Cancela cuando quieras</Link></span>
           </div>
         </div>
@@ -237,7 +237,7 @@ export async function PricingPage() {
             ))}
           </div>
           <p className="price-tax-note">
-            Todos los planes empiezan con 7 días de Pro gratis, sin tarjeta. Precios con IVA incluido.
+            Precios con IVA incluido.
           </p>
           {/* FREE-REPORT-2 (log §252): one quiet line for whoever still doubts. */}
           <FreeReportPriceLine />
@@ -279,11 +279,11 @@ export async function PricingPage() {
           <div className="lp-ctaband">
             <div className="onb-aurora" style={{ opacity: 0.25 }}><div className="blob blob-2" /><div className="blob blob-3" /></div>
             <div style={{ position: "relative", zIndex: 2 }}>
-              <h2>Prueba Pro 7 días gratis</h2>
-              <p>Mira tu GEO Score y tus primeras acciones en minutos. Sin tarjeta.</p>
+              <h2>¿Aún no lo tienes claro?</h2>
+              <p>Comprueba gratis y sin registro si ChatGPT nombra tu marca.</p>
               <div className="row">
-                <Link className="btn btn-white btn-lg" href="/signup">
-                  Empezar la prueba <Icon name="arrRight" size={16} />
+                <Link className="btn btn-white btn-lg" href="/gratis/aparece-mi-marca-en-chatgpt">
+                  Comprobar mi marca <Icon name="arrRight" size={16} />
                 </Link>
                 <Link className="btn btn-onaccent btn-lg" href="/demo?desde=precios">
                   Hablar con ventas

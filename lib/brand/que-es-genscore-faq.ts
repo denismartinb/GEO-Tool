@@ -39,6 +39,6 @@ export const QUE_ES_GENSCORE_FAQ: { question: string; answer: string }[] = [
   {
     question: "¿Se puede probar sin pagar?",
     answer:
-      "Sí. Cada cuenta nueva tiene 7 días de Pro gratis, sin tarjeta, con escaneos reales (no es una demo) en ChatGPT, Gemini, Claude y Perplexity. Si no contratas, no se cobra nada y la cuenta pasa a solo lectura: sigues viendo tus datos, pero no lanzas escaneos nuevos. Además, el comprobador anónimo de ChatGPT es gratuito y no pide registro."
+      "El comprobador anónimo de ChatGPT es gratuito y no pide registro: te dice si ChatGPT nombra tu marca y a quién nombra en tu lugar. La consola completa, con escaneos reales en ChatGPT, Gemini, Claude y Perplexity, es de pago, mensual y sin permanencia."
   }
 ];

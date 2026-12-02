@@ -255,7 +255,7 @@ describe("MCP-CONVERSATIONAL-QA-1 nivel A", () => {
     r = await callTool("chatgpt", "ver_dominio", { dominio: "genscore.es" });
     chk("FIX1-cg-notice", "FIX1", "chatgpt read-only notice: state plan_required, access vs no-data explained, no plan/trial words", (r.structured as any)?.state === "plan_required" && has(r.text, "no significa que no existan datos") && !has(r.text, /prueba|Pro\b|Starter|plan/i), r.text);
     r = await callTool("claude", "ver_dominio", { dominio: "genscore.es" });
-    chk("FIX1-claude-notice", "FIX1", "claude notice unchanged in substance (trial ended + /precios) and now says access vs no data", has(r.text, "prueba de Pro ha terminado") && has(r.text, "/precios") && has(r.text, "no significa que no existan datos"));
+    chk("FIX1-claude-notice", "FIX1", "claude notice unchanged in substance (no active plan + /precios) and now says access vs no data", has(r.text, "no tiene un plan activo") && has(r.text, "/precios") && has(r.text, "no significa que no existan datos"));
     // chatgpt list: no planName/trialEndsAt in structured
     reset("trial", "ok");
     r = await callTool("chatgpt", "listar_dominios", {});

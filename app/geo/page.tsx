@@ -171,8 +171,8 @@ export default function GeoExplainerPage() {
             digital, «geo» es el prefijo griego de «tierra», el de geografía o geología.
           </p>
           <div className="gx-hero-actions">
-            <Link href="/signup" className="btn btn-primary">
-              Prueba Pro 7 días gratis <Icon name="arrRight" size={15} />
+            <Link href="/precios" className="btn btn-primary">
+              Ver planes <Icon name="arrRight" size={15} />
             </Link>
             <Link href="/blog" className="btn btn-ghost">Leer el blog</Link>
           </div>
@@ -389,7 +389,7 @@ export default function GeoExplainerPage() {
             <div className="onb-aurora" style={{ opacity: 0.25 }}><div className="blob blob-2" /><div className="blob blob-3" /></div>
             <div style={{ position: "relative", zIndex: 2 }}>
               <h2>Descubre cómo te ve la IA</h2>
-              <p>Introduce tu dominio y obtén tu GEO Score real en minutos. Prueba Pro 7 días gratis, sin tarjeta.</p>
+              <p>Introduce tu dominio y obtén tu GEO Score real en minutos. Mensual y sin permanencia.</p>
               <div className="row">
                 <Link href="/signup" className="btn btn-white btn-lg">
                   Analiza tu dominio <Icon name="arrRight" size={16} />

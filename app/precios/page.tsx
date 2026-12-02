@@ -35,7 +35,7 @@ export const revalidate = 600;
  */
 export const metadata: Metadata = contentMetadata({
   title: `Precios de GenScore: planes de posicionamiento GEO desde ${STARTER_PRICE} €/mes`,
-  description: `Prueba Pro 7 días gratis, sin tarjeta, y sigue con Starter (${STARTER_PRICE} €/mes) o Pro (${PRO_PRICE} €/mes) para medir tu visibilidad en la IA. Sin permanencia.`,
+  description: `Planes Starter (${STARTER_PRICE} €/mes) y Pro (${PRO_PRICE} €/mes) para medir tu visibilidad en ChatGPT, Gemini, Claude y Perplexity. Mensual y sin permanencia.`,
   path: "/precios"
 });
 

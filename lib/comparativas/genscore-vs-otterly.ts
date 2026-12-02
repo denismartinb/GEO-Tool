@@ -37,7 +37,7 @@ export const COMPARISON_ROWS: {
 }[] = [
   {
     label: "Precio de entrada",
-    genscore: `Desde ${STARTER_PRICE} €/mes, con 7 días de Pro gratis y sin tarjeta para probar`,
+    genscore: `Desde ${STARTER_PRICE} €/mes, mensual y sin permanencia`,
     otterly: "Desde 29 $/mes"
   },
   {
@@ -103,6 +103,6 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "¿Cuánto cuestan GenScore y Otterly?",
     answer:
-      `Otterly empieza en 29 $ al mes. GenScore empieza en ${STARTER_PRICE} € al mes, con 7 días de Pro gratis y sin tarjeta para probar. Las diferencias de precio por volumen de preguntas están en la tabla de arriba.`
+      `Otterly empieza en 29 $ al mes. GenScore empieza en ${STARTER_PRICE} € al mes, mensual y sin permanencia. Las diferencias de precio por volumen de preguntas están en la tabla de arriba.`
   }
 ];
