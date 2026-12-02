@@ -6,7 +6,10 @@ import { Ic } from "@/components/ins/ic";
 import { CheckoutSuccessPoller } from "@/components/billing/checkout-success-poller";
 import { ConversionOnMount } from "@/components/ads/conversion-on-mount";
 import { createCheckoutSession } from "@/app/dashboard/settings/billing/actions";
-import { takePendingPlan, type PendingPlanId } from "@/lib/onboarding/pending-plan";
+import {
+  takePendingPlan,
+  type PendingPlanId,
+} from "@/lib/onboarding/pending-plan";
 
 export type ChoosePlanOffer = {
   id: PendingPlanId;
@@ -34,21 +37,25 @@ type Props = {
  */
 export function ChoosePlan(props: Props) {
   return (
-    <div className="sc-chooseplan">
-      <header className="wz-top cpl-top">
-        <span className="wz-brand">
-          <svg aria-hidden="true">
-            <use href="#e-gs" />
-          </svg>
-          GenScore
-        </span>
-        <form action={props.signOutAction} className="cpl-out">
-          <button type="submit" className="btn ghost sm">
-            Cerrar sesión
-          </button>
-        </form>
-      </header>
-      <main className="cpl-body">{body(props)}</main>
+    <div className="ins">
+      <div className="page">
+        <div className="sc-chooseplan">
+          <header className="wz-top cpl-top">
+            <span className="wz-brand">
+              <svg aria-hidden="true">
+                <use href="#e-gs" />
+              </svg>
+              GenScore
+            </span>
+            <form action={props.signOutAction} className="cpl-out">
+              <button type="submit" className="btn ghost sm">
+                Cerrar sesión
+              </button>
+            </form>
+          </header>
+          <main className="cpl-body">{body(props)}</main>
+        </div>
+      </div>
     </div>
   );
 }
@@ -76,9 +83,13 @@ function body(props: Props) {
           <CheckoutSuccessPoller pending />
           <span className="cpl-spin" aria-hidden="true" />
           <h1>Activando tu plan…</h1>
-          <p>Stripe ya nos ha devuelto el pago. En unos segundos pasas al siguiente paso.</p>
+          <p>
+            Stripe ya nos ha devuelto el pago. En unos segundos pasas al
+            siguiente paso.
+          </p>
           <p className="cpl-fine">
-            Si tarda más de un minuto, recarga la página o escríbenos a soporte@genscore.es.
+            Si tarda más de un minuto, recarga la página o escríbenos a
+            soporte@genscore.es.
           </p>
         </section>
       );
@@ -125,17 +136,22 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
     <section className="cpl-pick">
       <div className="cpl-head">
         <h1>Elige tu plan para empezar</h1>
-        <p>Con el plan activo añades tu dominio y lanzamos el primer escaneo en minutos.</p>
+        <p>
+          Con el plan activo añades tu dominio y lanzamos el primer escaneo en
+          minutos.
+        </p>
       </div>
       {founderRemaining !== null && founderRemaining !== undefined ? (
         <p className="cpl-founder">
           <Ic n="sparkles" sm />
-          Precio fundador para siempre: quedan <b>{founderRemaining}</b> cuentas con precio especial
+          Precio fundador para siempre: quedan <b>{founderRemaining}</b> cuentas
+          con precio especial
         </p>
       ) : null}
       {cancelled ? (
         <p className="cpl-note" role="status">
-          El pago no se completó y no se te ha cobrado nada. Puedes intentarlo de nuevo.
+          El pago no se completó y no se te ha cobrado nada. Puedes intentarlo
+          de nuevo.
         </p>
       ) : null}
       <div className="cpl-plans" role="radiogroup" aria-label="Plan">
@@ -150,7 +166,9 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
           >
             <span className="cpl-pn">
               {o.name}
-              {o.id === "pro" ? <span className="cpl-rec">Recomendado</span> : null}
+              {o.id === "pro" ? (
+                <span className="cpl-rec">Recomendado</span>
+              ) : null}
             </span>
             <span className="cpl-price num">
               {o.promoPrice !== null ? <s>{o.price} €</s> : null}
@@ -177,7 +195,12 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
         </div>
       </div>
       <div className="cpl-cta">
-        <button type="button" className="btn blue lg" onClick={pay} disabled={pending || !offer}>
+        <button
+          type="button"
+          className="btn blue lg"
+          onClick={pay}
+          disabled={pending || !offer}
+        >
           {pending ? "Abriendo el pago…" : `Pagar ${price} €/mes y empezar`}
         </button>
         {error ? (
@@ -185,7 +208,9 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
             {error}
           </p>
         ) : null}
-        <p className="cpl-fine">IVA incluido · Sin permanencia · Pago seguro con Stripe</p>
+        <p className="cpl-fine">
+          IVA incluido · Sin permanencia · Pago seguro con Stripe
+        </p>
       </div>
     </section>
   );
