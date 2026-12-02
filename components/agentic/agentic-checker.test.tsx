@@ -107,7 +107,8 @@ describe("AgenticResultView", () => {
     expect(html).toContain("Zapatilla Trail");
     expect(html).toContain("89,95 EUR");
     expect(html).toContain("En la consola lo verás todo en detalle");
-    expect(html).toContain("Empezar gratis con Pro");
+    expect(html).toContain("Empezar con Pro");
+    expect(html).not.toMatch(/gratis con Pro|7 días/);
     expect(html).toContain("ya está en la consola de Pro");
   });
 

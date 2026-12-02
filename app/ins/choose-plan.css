@@ -1,0 +1,52 @@
+/* NO-TRIAL-1 (log §476): «Elige tu plan», pantalla completa como el asistente de nuevo dominio. */
+.ins-shell .app:has(.sc-chooseplan){grid-template-columns:1fr}
+.ins-shell .app:has(.sc-chooseplan) .side,.ins-shell .app:has(.sc-chooseplan) .ins-scrim{display:none}
+.ins-shell .main:has(.sc-chooseplan){grid-template-rows:1fr}
+.ins-shell .main:has(.sc-chooseplan) :is(.top,.mtop,.te-strip){display:none}
+.ins-shell .main:has(.sc-chooseplan) .pblur.t{top:0}
+.ins-shell .scroller:has(.sc-chooseplan) .page{max-width:none;padding:0;min-height:100%;display:flex;flex-direction:column}
+.ins-shell .scroller:has(.sc-chooseplan) .sc-chooseplan{flex:1}
+
+.ins .sc-chooseplan{background:var(--surface);display:flex;flex-direction:column}
+.ins .sc-chooseplan .wz-top{display:flex;align-items:center;gap:14px;height:64px;padding:0 28px;border-bottom:1px solid var(--rule-2);background:var(--surface)}
+.ins .sc-chooseplan .wz-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.02em}
+.ins .sc-chooseplan .wz-brand svg{width:20px;height:21px}
+.ins .sc-chooseplan .cpl-out{margin-left:auto}
+.ins .sc-chooseplan .cpl-body{flex:1;width:100%;max-width:980px;margin:0 auto;padding:44px 40px 80px}
+.ins .sc-chooseplan h1{font-size:40px;text-wrap:balance}
+.ins .sc-chooseplan .cpl-head{text-align:center;display:grid;gap:12px;justify-items:center}
+.ins .sc-chooseplan .cpl-head p,.ins .sc-chooseplan .cpl-center p{color:var(--ink-3);font-size:15.5px;max-width:52ch}
+.ins .sc-chooseplan .cpl-founder{display:flex;align-items:center;justify-content:center;gap:8px;margin:26px auto 0;max-width:max-content;padding:9px 16px;border-radius:99px;background:var(--blue-tint);color:var(--blue-ink);font-size:13.5px;font-weight:500}
+.ins .sc-chooseplan .cpl-note{margin:18px auto 0;max-width:max-content;padding:9px 16px;border-radius:12px;background:var(--warm-tint);color:var(--warm);font-size:13.5px}
+.ins .sc-chooseplan .cpl-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.ins .sc-chooseplan .cpl-plan{display:grid;gap:10px;align-content:start;text-align:left;padding:20px;border:1px solid var(--rule);border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:border-color var(--d1) var(--std),box-shadow var(--d1) var(--std)}
+.ins .sc-chooseplan button.cpl-plan:hover{border-color:var(--ink-4)}
+.ins .sc-chooseplan .cpl-plan.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+.ins .sc-chooseplan .cpl-plan:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ins .sc-chooseplan .cpl-agency{cursor:default;background:var(--surface-2)}
+.ins .sc-chooseplan .cpl-agency .btn{justify-self:start}
+.ins .sc-chooseplan .cpl-pn{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:650;font-size:15px}
+.ins .sc-chooseplan .cpl-rec{font:500 10.5px/1 var(--mono);padding:4px 8px;border-radius:99px;background:var(--blue-tint);color:var(--blue-ink)}
+.ins .sc-chooseplan .cpl-price{font-size:30px;font-weight:700;letter-spacing:-.02em}
+.ins .sc-chooseplan .cpl-price s{font-size:15px;font-weight:500;color:var(--ink-3);margin-right:8px}
+.ins .sc-chooseplan .cpl-price small{font-size:13px;font-weight:500;color:var(--ink-3)}
+.ins .sc-chooseplan .cpl-feats{display:grid;gap:4px;color:var(--ink-2);font-size:13px}
+.ins .sc-chooseplan .cpl-cta{display:grid;justify-items:center;gap:12px;margin-top:30px}
+.ins .sc-chooseplan .btn.lg{height:48px;padding:0 28px;font-size:15px}
+.ins .sc-chooseplan .btn[disabled]{opacity:.6;cursor:progress}
+.ins .sc-chooseplan .cpl-fine{color:var(--ink-3);font-size:12.5px}
+.ins .sc-chooseplan .cpl-center{display:grid;gap:14px;justify-items:center;text-align:center;padding-top:40px}
+.ins .sc-chooseplan .cpl-ok{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--pos-tint);color:var(--pos)}
+.ins .sc-chooseplan .cpl-spin{width:34px;height:34px;border-radius:50%;border:3px solid var(--rule);border-top-color:var(--blue);animation:ins-cpl-spin 900ms linear infinite}
+@keyframes ins-cpl-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ins .sc-chooseplan .cpl-spin{animation:none}}
+@media (max-width:760px){
+ .ins .sc-chooseplan .wz-top{padding:0 16px;height:56px}
+ .ins .sc-chooseplan .cpl-body{padding:26px 16px 48px}
+ .ins .sc-chooseplan h1{font-size:28px}
+ .ins .sc-chooseplan .cpl-plans{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}
+ .ins .sc-chooseplan .cpl-plan{padding:16px}
+ .ins .sc-chooseplan .cpl-agency{order:3}
+ .ins .sc-chooseplan .cpl-cta .btn.lg{width:100%}
+ .ins .sc-chooseplan .cpl-founder{font-size:12.5px;text-align:center;border-radius:12px}
+}

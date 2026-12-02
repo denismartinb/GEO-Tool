@@ -71,7 +71,7 @@ export function NotFoundMission() {
                 Iniciar sesión
               </Link>
               <Link href="/signup" className="btn btn-primary btn-sm">
-                Prueba gratis
+                Empezar
               </Link>
             </div>
           </nav>

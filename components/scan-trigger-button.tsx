@@ -78,7 +78,7 @@ export function ScanTriggerButton({
       )}
       {feedback === "read_only" && (
         <p className="field-err" style={{ marginTop: 0 }}>
-          Tu prueba de Pro ha terminado. <a href="/dashboard/settings?openPlan=pro#plan">Elige un plan</a> para
+          Tu cuenta no tiene un plan activo. <a href="/dashboard/settings?openPlan=pro#plan">Elige un plan</a> para
           volver a escanear.
         </p>
       )}

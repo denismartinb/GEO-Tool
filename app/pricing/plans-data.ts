@@ -132,7 +132,7 @@ export const PLANS: Plan[] = [
     period: "mes",
     tagline: "Empieza a monitorizar",
     who: "Consultor o marca pequeña",
-    cta: "Empezar con Starter",
+    cta: "Contratar Starter",
     ctaStyle: "ghost",
     highlights: [
       "1 dominio · ~25 prompts",
@@ -153,7 +153,7 @@ export const PLANS: Plan[] = [
     tagline: "El bucle de acción completo",
     who: "Equipo in-house o consultor avanzado",
     recommended: true,
-    cta: "Probar Pro gratis",
+    cta: "Contratar Pro",
     ctaStyle: "primary",
     highlights: [
       "5 dominios · ~100 prompts",
@@ -233,7 +233,7 @@ export const PLAN_MATRIX: Array<{ group: string; rows: Array<{ label: string; va
 export const PLAN_FAQ: Array<{ q: string; a: string }> = [
   {
     q: "¿Hay un plan gratuito?",
-    a: "No hay plan gratis para siempre: al registrarte tienes 7 días de Pro completo, sin tarjeta, que es la mejor forma de ver GenScore con tus propios datos. Si sólo quieres saber si ChatGPT menciona tu marca, el comprobador gratuito lo responde al momento y sin registro."
+    a: "No. GenScore es de pago desde el primer día, mensual y sin permanencia. Si sólo quieres saber si ChatGPT menciona tu marca, el comprobador gratuito lo responde al momento y sin registro."
   },
   {
     q: "¿Por qué cobráis por prompts y motores?",
@@ -244,8 +244,8 @@ export const PLAN_FAQ: Array<{ q: string; a: string }> = [
     a: "Sí, desde \"Plan y facturación\" en tu cuenta, sin esperar a nadie. No hay permanencia: si cancelas, mantienes tu plan hasta el final del periodo ya pagado y no se te vuelve a cobrar."
   },
   {
-    q: "¿Qué incluye la prueba de Pro?",
-    a: "Al registrarte tienes 7 días de Pro completo, sin tarjeta: el bucle de acción completo, el generador de soluciones y los motores de IA disponibles hoy. Si al terminar no contratas, no se te cobra nada: tu cuenta pasa a solo lectura, sigues viendo tus datos y vuelves a escanear en cuanto elijas un plan."
+    q: "¿Puedo cancelar cuando quiera?",
+    a: "Sí. Cancelas desde Ajustes y no se renueva el mes siguiente. Tus datos se quedan en solo lectura y vuelves a escanear en cuanto elijas un plan."
   },
   {
     q: "¿Qué es el precio fundador?",

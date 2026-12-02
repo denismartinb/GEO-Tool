@@ -78,7 +78,7 @@ export function FreeCheckerResult({
         </div>
         <div className="fcr-actions">
           <button type="button" className="fcr-btn" onClick={onSignup}>
-            Empezar los 7 días de Pro
+            Empezar
           </button>
           <button type="button" className="fcr-btn fcr-btn-soft" onClick={onRetry}>
             Probar otro dominio
@@ -193,7 +193,7 @@ export function FreeCheckerResult({
         </ul>
         <div className="fcr-actions">
           <button type="button" className="fcr-btn" onClick={onSignup}>
-            Escanear {domain} con 7 días de Pro gratis
+            Escanear {domain} en los cuatro motores
           </button>
           <button type="button" className="fcr-btn fcr-btn-soft" onClick={onRetry}>
             Probar otro dominio

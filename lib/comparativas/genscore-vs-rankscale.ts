@@ -37,7 +37,7 @@ export const COMPARISON_ROWS: {
 }[] = [
   {
     label: "Precio de entrada",
-    genscore: `Desde ${STARTER_PRICE} €/mes, con 7 días de Pro gratis y sin tarjeta para probar`,
+    genscore: `Desde ${STARTER_PRICE} €/mes, mensual y sin permanencia`,
     rankscale: "Desde 17 $/mes (plan Essentials, sólo con pago anual; sus límites no constan en la web)",
     rankscaleWins: true
   },
@@ -72,7 +72,7 @@ export const COMPARISON_ROWS: {
   },
   {
     label: "Prueba gratuita",
-    genscore: "7 días de Pro, sin tarjeta",
+    genscore: "Sin prueba; comprobación gratuita de ChatGPT sin registro",
     rankscale: "7 días de Pro; no indica si pide tarjeta"
   }
 ];
@@ -86,7 +86,7 @@ export const FAQ_ITEMS: { question: string; answer: string }[] = [
   {
     question: "¿Qué herramienta de GEO conviene a una empresa en España?",
     answer:
-      `Si necesitas muchos motores y mercados, RankScale ofrece más cobertura. Si trabajas sobre todo en castellano y quieres recomendaciones concretas, GenScore empieza en ${STARTER_PRICE} € al mes con 7 días de Pro gratis y sin tarjeta. Aquí GEO significa optimización para motores de IA.`
+      `Si necesitas muchos motores y mercados, RankScale ofrece más cobertura. Si trabajas sobre todo en castellano y quieres recomendaciones concretas, GenScore empieza en ${STARTER_PRICE} € al mes, sin permanencia. Aquí GEO significa optimización para motores de IA.`
   },
   {
     question: "¿Cuánto cuesta RankScale frente a GenScore?",

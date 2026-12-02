@@ -47,7 +47,7 @@ const STEPS = [
   },
   {
     title: "Alguien se da de alta",
-    body: "Prueba Pro 7 días gratis. Si contrata Pro, la cuenta queda asociada a ti."
+    body: "Si contrata Pro con tu enlace, la cuenta queda asociada a ti."
   },
   {
     title: "Cobras cada mes",
@@ -56,7 +56,7 @@ const STEPS = [
 ];
 
 const CONDITIONS = [
-  "Sólo cuentan las cuentas Pro con pago real. La prueba gratuita, los reembolsos y las devoluciones no generan comisión.",
+  "Sólo cuentan las cuentas Pro con pago real. Los reembolsos y las devoluciones no generan comisión.",
   "La comisión se calcula sobre lo cobrado sin IVA, después de descuentos.",
   `Pago a partir de ${AFFILIATE_PAYOUT_MIN_EUR} € acumulados, con factura del afiliado.`
 ];
@@ -73,7 +73,7 @@ export default function AffiliatesPage() {
             <h1 className="af-title">Recomienda GenScore y cobra cada mes</h1>
             <p className="af-lede">
               Para agencias, consultores SEO y creadores que hablan de búsqueda e IA. Tú recomiendas; nosotros nos
-              ocupamos de la prueba, el producto y el soporte.
+              ocupamos del producto y el soporte.
             </p>
             <dl className="af-big">
               <div>

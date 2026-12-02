@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { requireUser } from "@/lib/auth";
+import { getPlanForUser } from "@/lib/billing";
+import { CHOOSE_PLAN_PATH, needsPlanChoice } from "@/lib/billing/choose-plan";
 
 export default async function DashboardPage() {
-  const { supabase } = await requireUser();
+  const { supabase, user } = await requireUser();
   const { data: project } = await supabase
     .from("projects")
     .select("id")
@@ -11,5 +13,10 @@ export default async function DashboardPage() {
     .limit(1)
     .maybeSingle();
 
-  redirect(project ? `/dashboard/projects/${project.id}` : "/dashboard/projects/new");
+  if (project) redirect(`/dashboard/projects/${project.id}`);
+
+  // NO-TRIAL-1 (log §476): without a trial a new account has no plan, and its
+  // first stop is «Elige tu plan», not the new-domain wizard it cannot use.
+  const plan = await getPlanForUser(supabase, user.id);
+  redirect(needsPlanChoice({ planId: plan.id, projectCount: 0 }) ? CHOOSE_PLAN_PATH : "/dashboard/projects/new");
 }

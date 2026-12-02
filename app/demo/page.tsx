@@ -82,7 +82,7 @@ export default function DemoPage() {
             </ol>
             <p className="dm-alt">
               ¿Sin tiempo para una llamada? <Link href="/gratis/informe-geo?desde=demo">Pide el informe gratis</Link> o{" "}
-              <Link href="/signup">prueba 7 días de Pro</Link>.
+              <Link href="/precios">mira los planes</Link>.
             </p>
           </div>
         </div>

@@ -231,7 +231,7 @@ export function PublicHeader({ hero = false, activeHref }: { hero?: boolean; act
               Iniciar sesión
             </button>
             <button type="button" className="lp-nav-btn lp-nav-btn--primary" onClick={goToSignup}>
-              Prueba gratis
+              Empezar
             </button>
           </>
         ) : (
@@ -240,7 +240,7 @@ export function PublicHeader({ hero = false, activeHref }: { hero?: boolean; act
               Iniciar sesión
             </Link>
             <Link href="/signup" className="btn btn-primary btn-sm">
-              Prueba gratis
+              Empezar
             </Link>
           </>
         )}
@@ -264,7 +264,7 @@ export function PublicHeader({ hero = false, activeHref }: { hero?: boolean; act
                   Iniciar sesión
                 </button>
                 <button type="button" className="lp-cta" onClick={goToSignup}>
-                  Prueba gratis
+                  Empezar
                 </button>
               </>
             )}

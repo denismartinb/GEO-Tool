@@ -24,6 +24,7 @@ import "@/app/ins/plan-modal.css";
 import "@/app/ins/agents.css";
 import "@/app/ins/errors.css";
 import "@/app/ins/trial-ended.css";
+import "@/app/ins/choose-plan.css";
 import "@/app/ins/page-template.css";
 import "@/app/ins/skeleton.css";
 import { cookies } from "next/headers";

@@ -1,8 +1,8 @@
 # Plugin de WordPress de GenScore (WP-PLUGIN-1)
 
 Canal de captación propuesto por Denis el 2026-11-01: un plugin gratuito para
-el directorio de WordPress.org que revisa la web desde wp-admin y lleva a la
-prueba de 7 días de Pro. Histórico: `docs/brand/design-decisions-log.md` §421.
+el directorio de WordPress.org que revisa la web desde wp-admin y lleva al
+alta de GenScore (desde NO-TRIAL-1, §476, sin prueba: se elige plan). Histórico: `docs/brand/design-decisions-log.md` §421.
 
 - Task Intake: https://claude.ai/artifact/NxpYX8di54nDqV79sHoiLe
 - UX aprobada (Resumen · GEO · SEO · Agentes, claro, estilo de la extensión):

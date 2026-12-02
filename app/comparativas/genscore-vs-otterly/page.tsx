@@ -51,7 +51,7 @@ export default function GenscoreVsOtterlyPage() {
       <div className="blog-body">
         <KeyTakeaway label="En dos frases">
           Otterly incluye cuatro motores y cubre más mercados, pero no consta en castellano ni compite
-          en el bucle de acción — solo monitoriza y audita. GenScore se prueba 7 días con Pro y sin tarjeta, cubre
+          en el bucle de acción — solo monitoriza y audita. GenScore es mensual y sin permanencia, cubre
           ChatGPT, Gemini y Claude en todos los planes, y Perplexity en Pro y Agencia, sin coste extra por
           añadirlos, y convierte lo que detecta en acciones concretas, no solo en un informe.
         </KeyTakeaway>
@@ -99,8 +99,8 @@ export default function GenscoreVsOtterlyPage() {
         </Verdict>
 
         <Verdict title="Cuándo elegir GenScore" badge="Cuándo elegir GenScore">
-          Si operas en España o LATAM y quieres el producto y el soporte en tu idioma, si quieres empezar
-          sin tarjeta y sin pagar por motores que no vas a usar, o si lo que necesitas no es solo saber que
+          Si operas en España o LATAM y quieres el producto y el soporte en tu idioma, si quieres pagar mes a mes,
+          sin permanencia y sin pagar por motores que no vas a usar, o si lo que necesitas no es solo saber que
           tienes un problema de visibilidad sino que te digan qué hacer al respecto (recomendaciones con
           evidencia y un generador de soluciones listas para publicar), GenScore está construido
           específicamente para eso.
@@ -124,7 +124,7 @@ export default function GenscoreVsOtterlyPage() {
 
         <ArticleCta
           title="¿Cuánto te cuesta de verdad no saberlo?"
-          text="Prueba Pro 7 días gratis y compara tu visibilidad real, sin pagar add-ons por motor. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y, con GenScore Pro, mide tu visibilidad real sin pagar add-ons por motor."
         />
       </div>
     </BlogPageShell>

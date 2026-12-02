@@ -262,7 +262,18 @@ export type CheckoutSessionResult = { success: true; url: string } | { success: 
  * (change-plan-modal) until PR 2's Customer Portal, which handles a
  * prorated in-place subscription update correctly.
  */
-export async function createCheckoutSession(planId: string): Promise<CheckoutSessionResult> {
+/**
+ * NO-TRIAL-1 (log §476): `"onboarding"` is the checkout started from «Elige tu
+ * plan», the screen a new account sees before its first domain. It returns to
+ * the new-domain wizard on success and back to that screen on cancel; every
+ * other caller keeps returning to Ajustes.
+ */
+export type CheckoutReturnTo = "settings" | "onboarding";
+
+export async function createCheckoutSession(
+  planId: string,
+  returnTo: CheckoutReturnTo = "settings"
+): Promise<CheckoutSessionResult> {
   // ANDROID-TWA-1: dentro de la app de Android no se vende (Google Play, log §381).
   if (await isInApp()) return { success: false, error: IN_APP_BILLING_ERROR };
 
@@ -349,8 +360,15 @@ export async function createCheckoutSession(planId: string): Promise<CheckoutSes
     // `?checkout=`, not through /dashboard/settings/billing — that route's
     // redirect drops the query, so the success notice, the plan poller and the
     // purchase conversion never ran after a real payment.
-    success_url: `${siteUrl}/dashboard/settings?checkout=success#plan`,
-    cancel_url: `${siteUrl}/dashboard/settings?checkout=cancelled#plan`
+    ...(returnTo === "onboarding"
+      ? {
+          success_url: `${siteUrl}/dashboard/elegir-plan?checkout=success`,
+          cancel_url: `${siteUrl}/dashboard/elegir-plan?checkout=cancelled`
+        }
+      : {
+          success_url: `${siteUrl}/dashboard/settings?checkout=success#plan`,
+          cancel_url: `${siteUrl}/dashboard/settings?checkout=cancelled#plan`
+        })
   });
 
   const isMissingCustomerError = (error: unknown): boolean => {

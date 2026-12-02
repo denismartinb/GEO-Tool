@@ -1,0 +1,399 @@
+<title>GenScore sin prueba gratis</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: documento de decisión arriba, maquetas por pantalla (móvil y escritorio lado a lado) en el centro, tabla de textos y decisiones abajo. Tokens = consola «Instrumento». */
+:root{
+ --canvas:#eceef2;--surface:#ffffff;--surface-2:#f6f7f9;--surface-3:#eff1f4;
+ --ink:#0b1426;--ink-2:#3b4759;--ink-3:#5f6b7e;--ink-4:#9aa4b3;
+ --rule:#e3e6eb;--blue:#2563eb;--blue-ink:#1b4fd6;--blue-tint:#ecf2ff;--blue-soft:#c9dbff;
+ --warm:#c2410c;--warm-tint:#fff3eb;--pos:#0f7a54;--pos-tint:#e8f6ef;--del:#b42318;--del-tint:#fdecea;
+ --hero:#0b1426;--hero-ink:#eef2f8;
+ --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --canvas:#05080f;--surface:#0c121e;--surface-2:#111929;--surface-3:#162034;--ink:#eef2f8;--ink-2:#bcc6d6;--ink-3:#8c97aa;--ink-4:#5a6579;--rule:#1e2737;--blue:#5b93ff;--blue-ink:#8db4ff;--blue-tint:#13224a;--blue-soft:#24407c;--warm:#ff8f57;--warm-tint:#2a170d;--pos:#43d39a;--pos-tint:#0f2a20;--del:#ff8a80;--del-tint:#2c1210;--hero:#020409;--hero-ink:#eef2f8;color-scheme:dark}}
+:root[data-theme="dark"]{--canvas:#05080f;--surface:#0c121e;--surface-2:#111929;--surface-3:#162034;--ink:#eef2f8;--ink-2:#bcc6d6;--ink-3:#8c97aa;--ink-4:#5a6579;--rule:#1e2737;--blue:#5b93ff;--blue-ink:#8db4ff;--blue-tint:#13224a;--blue-soft:#24407c;--warm:#ff8f57;--warm-tint:#2a170d;--pos:#43d39a;--pos-tint:#0f2a20;--del:#ff8a80;--del-tint:#2c1210;--hero:#020409;--hero-ink:#eef2f8;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 80px;display:grid;gap:44px}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.1}
+h2{font-size:22px;font-weight:750}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.lead{font-size:17px;color:var(--ink-2);max-width:68ch}
+.sec{display:grid;gap:16px}
+.sec>p{color:var(--ink-2);max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px}
+/* flujo */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.step b{font-size:14px}
+.step span{font-size:13px;color:var(--ink-3)}
+.step.new{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+.step.new .tag{position:absolute;top:10px;right:10px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:2px 7px;border-radius:99px;background:var(--blue-tint);color:var(--blue-ink);font-weight:500}
+.tag.warm{background:var(--warm-tint);color:var(--warm)}
+.tag.pos{background:var(--pos-tint);color:var(--pos)}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pestañas de pantallas */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);padding:8px 13px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{justify-self:center}}
+.cap{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.phone{width:300px;max-width:100%;border:9px solid #0b1426;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -20px rgba(11,20,38,.35)}
+.desk{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -24px rgba(11,20,38,.3);min-width:0}
+.bar{height:30px;background:#eef0f3;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d3d9e2;display:block}
+.bar span{margin-left:10px;font-family:var(--mono);font-size:10.5px;color:#5f6b7e;background:#fff;border-radius:6px;padding:2px 10px}
+/* maquetas: siempre claras, como el producto */
+.m{--mi:#0b1426;--mi2:#3b4759;--mi3:#5f6b7e;--mr:#e3e6eb;--mb:#2563eb;--mbt:#ecf2ff;--mp:#0f7a54;color:var(--mi);font-family:var(--font);font-size:12.5px;line-height:1.45;background:#fff}
+.m .pad{padding:18px}
+.m .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--mr)}
+.m .logo{font-weight:800;font-size:14px;letter-spacing:-.02em}
+.m .logo em{font-style:normal;color:var(--mb)}
+.m .navr{display:flex;gap:8px;align-items:center}
+.m .lnk{color:var(--mi2);font-size:11.5px}
+.m .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12px;background:var(--mi);color:#fff;border:0}
+.m .btn.blue{background:var(--mb)}
+.m .btn.ghost{background:#fff;color:var(--mi);border:1px solid var(--mr)}
+.m .btn.sm{padding:6px 10px;font-size:11px;border-radius:8px}
+.m .btn.full{width:100%}
+.m .h{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.m .sub{color:var(--mi3)}
+.m .note{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mi2);font-size:11px}
+.m .note span::before{content:"✓ ";color:var(--mp);font-weight:700}
+.m .founder{background:var(--mbt);color:#1b4fd6;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:600}
+.m .plans{display:grid;gap:10px}
+.m .plan{border:1px solid var(--mr);border-radius:12px;padding:13px;display:grid;gap:6px}
+.m .plan.sel{border:2px solid var(--mb);padding:12px}
+.m .plan .pn{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.m .price{font-size:22px;font-weight:800}
+.m .price s{font-size:13px;color:var(--mi3);font-weight:500;margin-right:6px}
+.m .price small{font-size:11px;color:var(--mi3);font-weight:500}
+.m .pill{font-family:var(--mono);font-size:9.5px;padding:2px 7px;border-radius:99px;background:var(--mbt);color:#1b4fd6}
+.m .feat{color:var(--mi2);font-size:11px}
+.m .field{border:1px solid var(--mr);border-radius:9px;padding:9px 11px;color:var(--mi3);font-size:12px}
+.m .stack{display:grid;gap:10px}
+.m .center{text-align:center}
+.m .muted{color:var(--mi3);font-size:10.5px}
+.m .strip{display:flex;align-items:center;gap:10px;background:#fff3eb;border-bottom:1px solid #fbd3bb;padding:9px 14px;font-size:11.5px}
+.m .strip .d{width:7px;height:7px;border-radius:50%;background:#c2410c;flex:none}
+.m .strip .t{flex:1}
+.m .side{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.m .side nav{border-right:1px solid var(--mr);padding:14px 12px;display:grid;gap:7px;align-content:start;background:#f6f7f9;color:var(--mi2);font-size:11px}
+.m .side nav b{color:var(--mi);font-size:13px;margin-bottom:6px}
+.m .ghostbox{border:1px dashed var(--mr);border-radius:10px;height:54px;background:#f6f7f9}
+.m .stripe{background:#f6f7f9;display:grid;grid-template-columns:1fr 1fr;min-height:300px}
+.m .stripe .l{padding:20px;display:grid;gap:8px;align-content:start}
+.m .stripe .r{background:#fff;padding:20px;display:grid;gap:9px;align-content:start;border-left:1px solid var(--mr)}
+.m .ok{width:38px;height:38px;border-radius:50%;background:#e8f6ef;color:var(--mp);display:grid;place-items:center;font-weight:800;font-size:18px;margin:0 auto}
+.m .hero{background:#0b1426;color:#eef2f8;padding:22px 18px;display:grid;gap:10px}
+.m .hero .sub{color:#bcc6d6}
+.m .hero .note{color:#bcc6d6}
+.m .hero .field{background:#fff}
+.m .dcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m .chg{outline:2px dashed var(--warm);outline-offset:3px;border-radius:6px}
+.legend{font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:18px;height:12px;border:2px dashed var(--warm);border-radius:4px}
+/* tabla de textos */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.where{width:18%;font-weight:600}
+td.old{width:38%;color:var(--del)}
+td.old span{background:var(--del-tint);text-decoration:line-through;text-decoration-thickness:1px;padding:1px 3px;border-radius:3px}
+td.new{width:44%;color:var(--ink)}
+td.new span{background:var(--pos-tint);padding:1px 3px;border-radius:3px}
+/* decisión */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.opt.rec{border-color:var(--pos);box-shadow:0 0 0 3px var(--pos-tint)}
+.opt p{color:var(--ink-2);font-size:14px}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--ink-2);max-width:78ch}
+ul.clean b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+code{font-family:var(--mono);font-size:12.5px;background:var(--surface-3);padding:1px 5px;border-radius:4px}
+</style>
+
+<div class="wrap">
+
+<header class="sec">
+ <div class="eyebrow">GenScore · propuesta · 2 dic 2026</div>
+ <h1>Sin prueba gratis: para usar la consola, se contrata</h1>
+ <p class="lead">Se quita la prueba de Pro de 7 días. Quien se registra elige plan y paga en Stripe antes de añadir su primer dominio. Se mantienen el precio fundador (20 € y 69 €, mientras queden cuentas), los afiliados y «Cancela cuando quieras». Lo único gratis que queda son los comprobadores abiertos, sin registro.</p>
+</header>
+
+<section class="sec">
+ <h2>El flujo nuevo, de la portada al primer escaneo</h2>
+ <div class="flow">
+  <div class="step"><span class="n">1</span><b>Portada, /precios o comprobador</b><span>Los botones dicen «Empezar» o «Contratar Pro», nunca «gratis».</span></div>
+  <div class="step"><span class="n">2</span><b>Crear cuenta</b><span>Email o Google. El plan elegido en /precios viaja con el alta.</span></div>
+  <div class="step"><span class="n">3</span><b>Confirmar el email</b><span>Igual que hoy (con Google no hace falta).</span></div>
+  <div class="step new"><span class="tag">Nueva</span><span class="n">4</span><b>Elige tu plan</b><span>Pantalla única de la consola mientras no hay plan. Plan ya marcado, precio fundador si queda.</span></div>
+  <div class="step"><span class="n">5</span><b>Pago en Stripe</b><span>El checkout de siempre, IVA incluido.</span></div>
+  <div class="step"><span class="n">6</span><b>Añade tu dominio</b><span>El asistente de siempre, con el dominio ya escrito si lo trajo de la portada.</span></div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Las pantallas que cambian</h2>
+ <p>Móvil y escritorio de cada paso. Lo marcado con borde naranja es texto o pieza nueva.</p>
+ <div class="legend"><i></i> cambia respecto a hoy</div>
+ <div class="tabs" role="tablist" aria-label="Pantallas">
+  <button role="tab" id="t-precios" aria-selected="true" aria-controls="p-precios">/precios</button>
+  <button role="tab" id="t-portada" aria-selected="false" aria-controls="p-portada">Portada</button>
+  <button role="tab" id="t-alta" aria-selected="false" aria-controls="p-alta">Crear cuenta</button>
+  <button role="tab" id="t-plan" aria-selected="false" aria-controls="p-plan">Elige tu plan (nueva)</button>
+  <button role="tab" id="t-pago" aria-selected="false" aria-controls="p-pago">Pago y vuelta</button>
+  <button role="tab" id="t-sinplan" aria-selected="false" aria-controls="p-sinplan">Cuenta sin plan</button>
+ </div>
+
+ <!-- PRECIOS -->
+ <div class="stage" role="tabpanel" id="p-precios" aria-labelledby="t-precios">
+  <div><div class="cap">Móvil · 375</div>
+   <div class="phone"><div class="m">
+    <div class="nav"><span class="logo">Gen<em>Score</em></span><span class="btn sm chg">Empezar</span></div>
+    <div class="pad stack">
+     <div class="h">Paga solo por lo que necesitas</div>
+     <div class="note chg"><span>Pago mensual</span><span>Sin permanencia</span><span>Cancela cuando quieras</span></div>
+     <div class="founder">Precio fundador para siempre: quedan N cuentas</div>
+     <div class="plans">
+      <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><span class="btn ghost full chg">Contratar Starter</span></div>
+      <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><span class="btn blue full chg">Contratar Pro</span></div>
+     </div>
+     <p class="muted chg">Precios con IVA incluido. Sin prueba gratuita: si dudas, comprueba gratis si ChatGPT te nombra.</p>
+    </div>
+   </div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/precios</span></div><div class="m">
+    <div class="nav"><span class="logo">Gen<em>Score</em></span><span class="navr"><span class="lnk">Producto</span><span class="lnk">Precios</span><span class="lnk">Iniciar sesión</span><span class="btn sm chg">Empezar</span></span></div>
+    <div class="pad stack">
+     <div class="center stack"><div class="h">Paga solo por lo que necesitas</div><div class="note chg" style="justify-content:center"><span>Pago mensual</span><span>Sin permanencia</span><span>Cancela cuando quieras</span></div></div>
+     <div class="founder center">Precio fundador para siempre: quedan N cuentas con precio especial</div>
+     <div class="dcols">
+      <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><div class="feat">3 motores · escaneo semanal</div><span class="btn ghost full chg">Contratar Starter</span></div>
+      <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><div class="feat">4 motores · 5 dominios</div><span class="btn blue full chg">Contratar Pro</span></div>
+      <div class="plan"><div class="pn">Agencia</div><div class="price"><small>desde</small> 299 €<small>/mes</small></div><div class="feat">Clientes y dominios a medida</div><span class="btn ghost full">Hablar con nosotros</span></div>
+     </div>
+     <p class="muted center chg">Precios con IVA incluido. ¿Aún lo dudas? Comprueba gratis si ChatGPT nombra tu marca.</p>
+     <div class="hero chg" style="border-radius:12px"><b style="font-size:15px">¿Aún no lo tienes claro?</b><span class="sub">Comprueba gratis y sin registro si ChatGPT nombra tu marca.</span><span><span class="btn sm" style="background:#fff;color:#0b1426">Comprobar mi marca</span> <span class="btn sm ghost" style="background:transparent;color:#fff;border-color:#3b4759">Hablar con ventas</span></span></div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- PORTADA -->
+ <div class="stage" role="tabpanel" id="p-portada" aria-labelledby="t-portada" hidden>
+  <div><div class="cap">Móvil · 375</div>
+   <div class="phone"><div class="m">
+    <div class="nav"><span class="logo">Gen<em>Score</em></span><span class="btn sm chg">Empezar</span></div>
+    <div class="hero">
+     <div class="h">¿Qué dice la IA de tu marca?</div>
+     <span class="sub">ChatGPT, Gemini, Claude y Perplexity, con tus preguntas principales de búsqueda.</span>
+     <div class="field">tumarca.es</div>
+     <span class="btn blue full">Analizar mi dominio</span>
+     <div class="note chg"><span>Desde 20 €/mes, precio fundador</span><span>Sin permanencia</span></div>
+    </div>
+    <div class="pad stack"><b>Cierre de la portada</b><p class="sub chg">Escribe tu dominio y lanza tu primer escaneo completo en los cuatro motores.</p><div class="note chg"><span>Sin permanencia</span><span>Sin llamada de ventas</span></div></div>
+   </div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es</span></div><div class="m">
+    <div class="nav"><span class="logo">Gen<em>Score</em></span><span class="navr"><span class="lnk">Qué es GEO</span><span class="lnk">Precios</span><span class="lnk">Comprobador gratis</span><span class="lnk">Iniciar sesión</span><span class="btn sm chg">Empezar</span></span></div>
+    <div class="hero" style="padding:34px 30px">
+     <div class="h" style="font-size:28px;max-width:20ch">¿Qué dice la IA de tu marca?</div>
+     <span class="sub">ChatGPT, Gemini, Claude y Perplexity, con tus preguntas principales de búsqueda.</span>
+     <div style="display:flex;gap:8px;max-width:440px"><div class="field" style="flex:1">tumarca.es</div><span class="btn blue">Analizar mi dominio</span></div>
+     <div class="note chg"><span>Desde 20 €/mes con precio fundador</span><span>Sin permanencia</span><span>Cancela cuando quieras</span></div>
+    </div>
+    <div class="pad"><p class="sub">El botón «Analizar mi dominio» guarda el dominio y lleva a crear la cuenta; después, elegir plan y pagar. El dominio aparece ya escrito en el asistente.</p></div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- ALTA -->
+ <div class="stage" role="tabpanel" id="p-alta" aria-labelledby="t-alta" hidden>
+  <div><div class="cap">Móvil · 375</div>
+   <div class="phone"><div class="m"><div class="pad stack" style="padding-top:34px">
+    <span class="logo">Gen<em>Score</em></span>
+    <div class="h">Crea tu cuenta</div>
+    <p class="sub chg">Después eliges plan. Pago mensual, sin permanencia.</p>
+    <div class="founder chg">Plan elegido: Pro · 69 €/mes con precio fundador</div>
+    <span class="btn ghost full">Continuar con Google</span>
+    <div class="field">tu@empresa.es</div>
+    <span class="btn full">Continuar</span>
+    <p class="muted center">¿Ya tienes cuenta? Inicia sesión</p>
+   </div></div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280 · y pantalla «Revisa tu correo»</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/signup?plan=pro</span></div><div class="m">
+    <div class="pad" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:30px">
+     <div class="stack"><span class="logo">Gen<em>Score</em></span><div class="h">Crea tu cuenta</div><p class="sub chg">Después eliges plan. Pago mensual, sin permanencia.</p><div class="founder chg">Plan elegido: Pro · 69 €/mes con precio fundador</div><span class="btn ghost full">Continuar con Google</span><div class="field">tu@empresa.es</div><span class="btn full">Continuar</span></div>
+     <div class="stack" style="border-left:1px solid #e3e6eb;padding-left:24px"><b style="font-size:15px">Revisa tu correo</b><p class="sub chg">Te hemos enviado un enlace a tu@empresa.es. Ábrelo para activar tu cuenta y elegir tu plan.</p><p class="muted">Sin plan en la URL, «Plan elegido» no sale y la pantalla siguiente marca Pro.</p></div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- ELEGIR PLAN -->
+ <div class="stage" role="tabpanel" id="p-plan" aria-labelledby="t-plan" hidden>
+  <div><div class="cap">Móvil · 375</div>
+   <div class="phone"><div class="m chg"><div class="pad stack" style="padding-top:26px">
+    <span class="logo">Gen<em>Score</em></span>
+    <div class="h">Elige tu plan para empezar</div>
+    <p class="sub">Con el plan activo añades tu dominio y lanzamos el primer escaneo en minutos.</p>
+    <div class="founder">Precio fundador para siempre: quedan N cuentas</div>
+    <div class="plans">
+     <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><div class="feat">ChatGPT, Gemini, Claude y Perplexity · 5 dominios</div></div>
+     <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><div class="feat">ChatGPT, Gemini y Claude · 1 dominio</div></div>
+    </div>
+    <span class="btn blue full">Pagar 69 €/mes y empezar</span>
+    <p class="muted center">IVA incluido · Sin permanencia · Pago seguro con Stripe</p>
+    <p class="muted center">¿Agencia? Hablar con nosotros · Cerrar sesión</p>
+   </div></div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280 · pantalla completa, sin menú</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/dashboard/elegir-plan?plan=pro</span></div><div class="m chg">
+    <div class="pad stack" style="padding:30px 40px">
+     <div style="display:flex;justify-content:space-between"><span class="logo">Gen<em>Score</em></span><span class="lnk">tu@empresa.es · Cerrar sesión</span></div>
+     <div class="center stack"><div class="h">Elige tu plan para empezar</div><p class="sub">Con el plan activo añades tu dominio y lanzamos el primer escaneo en minutos.</p></div>
+     <div class="founder center">Precio fundador para siempre: quedan N cuentas con precio especial</div>
+     <div class="dcols">
+      <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><div class="feat">3 motores · 1 dominio · ~25 prompts</div></div>
+      <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><div class="feat">4 motores · 5 dominios · ~100 prompts</div></div>
+      <div class="plan"><div class="pn">Agencia</div><div class="price"><small>desde</small> 299 €</div><div class="feat">A medida</div><span class="btn ghost sm">Hablar con nosotros</span></div>
+     </div>
+     <div class="center"><span class="btn blue" style="padding:11px 26px">Pagar 69 €/mes y empezar</span></div>
+     <p class="muted center">IVA incluido · Sin permanencia · Pago seguro con Stripe</p>
+    </div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- PAGO -->
+ <div class="stage" role="tabpanel" id="p-pago" aria-labelledby="t-pago" hidden>
+  <div><div class="cap">Móvil · 375 · vuelta de Stripe</div>
+   <div class="phone"><div class="m"><div class="pad stack" style="padding-top:30px">
+    <div class="ok">✓</div>
+    <div class="h center chg" style="font-size:19px">Ya tienes GenScore Pro</div>
+    <p class="sub center chg">Añade tu dominio y lanzamos el primer escaneo.</p>
+    <div class="field">tumarca.es</div>
+    <span class="btn blue full">Continuar</span>
+    <p class="muted center">El asistente de siempre: dominio, competidores, prompts, lanzar.</p>
+   </div></div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280 · checkout de Stripe (sin cambios)</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>checkout.stripe.com</span></div><div class="m">
+    <div class="stripe"><div class="l"><span class="muted">← GenScore</span><b>Suscribirse a GenScore Pro</b><div class="price"><s>99 €</s>69 €<small>/mes</small></div><span class="muted">Precio fundador aplicado · IVA incluido</span></div>
+    <div class="r"><b>Pagar con tarjeta</b><div class="field">tu@empresa.es</div><div class="field">1234 1234 1234 1234</div><span class="btn blue full">Suscribirse</span><p class="muted chg">Si cancela: vuelve a «Elige tu plan», nunca a Ajustes.</p></div></div>
+   </div></div>
+  </div>
+ </div>
+
+ <!-- SIN PLAN -->
+ <div class="stage" role="tabpanel" id="p-sinplan" aria-labelledby="t-sinplan" hidden>
+  <div><div class="cap">Móvil · 375 · cuenta con datos y sin plan</div>
+   <div class="phone"><div class="m">
+    <div class="nav"><span class="logo">Gen<em>Score</em></span><span class="lnk">tumarca.es</span></div>
+    <div class="strip chg"><span class="d"></span><span class="t"><b>Sin plan activo</b><br>Solo lectura hasta que elijas plan</span><span class="btn sm">Elegir plan</span></div>
+    <div class="pad stack"><div class="ghostbox"></div><div class="ghostbox"></div><div class="ghostbox"></div></div>
+   </div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/dashboard/projects/…</span></div><div class="m">
+    <div class="strip chg"><span class="d"></span><span class="t"><b>Sin plan activo.</b> Solo lectura hasta que elijas plan</span><span class="btn sm">Elegir plan</span></div>
+    <div class="side"><nav><b>Gen<em style="font-style:normal;color:#2563eb">Score</em></b><span>Visión general</span><span>Recomendaciones</span><span>Prompts</span><span>Competidores</span><div class="chg" style="margin-top:20px;border:1px solid #e3e6eb;border-radius:9px;padding:9px;background:#fff;color:#0b1426"><b style="font-size:11.5px;margin:0">Sin plan activo</b><br>Consultas tus datos, pero no se escanea.</div></nav><div class="pad stack"><div class="ghostbox"></div><div class="ghostbox"></div><div class="ghostbox" style="height:90px"></div></div></div>
+   </div></div>
+   <p style="margin-top:10px;color:var(--ink-3);font-size:13px">Es la pieza que ya existe para la prueba terminada, con otro título: sirve igual para una prueba antigua que terminó y para quien cancela su suscripción. Una cuenta sin plan y sin dominios no ve esto: va directa a «Elige tu plan».</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Qué hacemos con las cuentas que están hoy en prueba</h2>
+ <p>El cambio solo afecta a las altas nuevas. Para quien ya tiene la prueba corriendo, tres opciones:</p>
+ <div class="opts">
+  <div class="opt rec"><span class="tag pos">Recomendada</span><h3>A. Respetar la prueba hasta su fecha</h3><p>Se les prometió 7 días al registrarse. En una semana como mucho no queda ninguna. Siguen recibiendo los correos de la prueba (día 1, 3, último día) con el precio fundador, que es nuestra mejor ocasión de convertirlas.</p></div>
+  <div class="opt"><span class="tag warm">Más rápida</span><h3>B. Cortarlas hoy con un correo</h3><p>Pasan a solo lectura en el momento y reciben un correo explicando el cambio. Deja a alguien sin lo que se le prometió ayer, y es la forma más fácil de ganarse una queja.</p></div>
+  <div class="opt"><h3>C. Respetarla y adelantar la oferta</h3><p>Como A, más un correo hoy con el precio fundador «mientras queden cuentas». Añade un envío más a gente que ya recibe tres en la semana.</p></div>
+ </div>
+ <p>Las cuentas cuya prueba ya terminó siguen en solo lectura y siguen recibiendo los correos de recuperación (D+3 y D+10). Sólo cambia el título de la franja: «Sin plan activo» en vez de «Prueba terminada».</p>
+</section>
+
+<section class="sec">
+ <h2>Textos que cambian</h2>
+ <p>Los principales. El resto (unos 30 artículos del blog con la misma llamada final, las comparativas y los FAQ) sigue la misma pauta y va en el PR.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Dónde</th><th>Hoy</th><th>Propuesta</th></tr></thead>
+  <tbody>
+   <tr><td class="where">Cabecera pública</td><td class="old"><span>Prueba gratis</span></td><td class="new"><span>Empezar</span> (lleva a /precios)</td></tr>
+   <tr><td class="where">/precios, bajo el título</td><td class="old"><span>7 días de Pro gratis · Sin tarjeta</span> · Cancela cuando quieras</td><td class="new"><span>Pago mensual · Sin permanencia</span> · Cancela cuando quieras</td></tr>
+   <tr><td class="where">/precios, bajo las tarjetas</td><td class="old"><span>Todos los planes empiezan con 7 días de Pro gratis, sin tarjeta.</span> Precios con IVA incluido.</td><td class="new">Precios con IVA incluido. <span>¿Aún lo dudas? Comprueba gratis si ChatGPT nombra tu marca.</span></td></tr>
+   <tr><td class="where">Botón de cada plan</td><td class="old"><span>Prueba Pro 7 días gratis</span></td><td class="new"><span>Contratar Pro</span> / <span>Contratar Starter</span></td></tr>
+   <tr><td class="where">Banda final de /precios</td><td class="old"><span>Prueba Pro 7 días gratis. Mira tu GEO Score y tus primeras acciones en minutos. Sin tarjeta.</span></td><td class="new"><span>¿Aún no lo tienes claro? Comprueba gratis y sin registro si ChatGPT nombra tu marca.</span> Botones: Comprobar mi marca · Hablar con ventas</td></tr>
+   <tr><td class="where">FAQ «¿Hay plan gratis?»</td><td class="old"><span>No hay plan gratis para siempre: al registrarte tienes 7 días de Pro completo, sin tarjeta…</span></td><td class="new"><span>No. GenScore es de pago desde el primer día, mensual y sin permanencia. Si sólo quieres saber si ChatGPT menciona tu marca, el comprobador gratuito lo responde al momento y sin registro.</span></td></tr>
+   <tr><td class="where">FAQ «¿Qué incluye la prueba de Pro?»</td><td class="old"><span>Se retira</span></td><td class="new"><span>¿Puedo cancelar cuando quiera?</span> Sí. Cancelas desde Ajustes y no se renueva el mes siguiente. Tus datos se quedan en solo lectura.</td></tr>
+   <tr><td class="where">Portada, hero y cierre</td><td class="old"><span>…con 7 días de Pro gratis.</span> · <span>Sin tarjeta</span></td><td class="new"><span>Desde 20 €/mes con precio fundador</span> (o «Desde 29 €/mes» cuando se acabe) · <span>Sin permanencia</span></td></tr>
+   <tr><td class="where">Crear cuenta</td><td class="old"><span>7 días de Pro gratis, sin tarjeta.</span></td><td class="new"><span>Después eliges plan. Pago mensual, sin permanencia.</span></td></tr>
+   <tr><td class="where">Revisa tu correo</td><td class="old">…para activar tu cuenta y <span>empezar tu prueba de Pro</span>.</td><td class="new">…para activar tu cuenta y <span>elegir tu plan</span>.</td></tr>
+   <tr><td class="where">Comprobador gratuito, resultado</td><td class="old"><span>Escanear tumarca.es con 7 días de Pro gratis</span></td><td class="new"><span>Escanear tumarca.es en los cuatro motores</span> (lleva a /precios con el dominio guardado)</td></tr>
+   <tr><td class="where">Final de los artículos del blog</td><td class="old"><span>Prueba GenScore Pro 7 días, sin tarjeta:</span> lanzamos tus preguntas…</td><td class="new"><span>Con GenScore Pro</span> lanzamos tus preguntas… <span>Empieza gratis con el comprobador o mira los planes.</span></td></tr>
+   <tr><td class="where">Comparativas, fila «Prueba»</td><td class="old"><span>7 días de Pro, sin tarjeta</span></td><td class="new"><span>Sin prueba; comprobador gratuito sin registro</span></td></tr>
+   <tr><td class="where">Correo de bienvenida</td><td class="old"><span>Bienvenido a GenScore, tu prueba de Pro ya está activa</span></td><td class="new"><span>Tu cuenta de GenScore está lista: elige tu plan</span> (el correo de «plan confirmado» que ya existe sale tras pagar)</td></tr>
+   <tr><td class="where">Consola sin plan</td><td class="old"><span>Prueba terminada</span> · Solo lectura hasta que elijas plan</td><td class="new"><span>Sin plan activo</span> · Solo lectura hasta que elijas plan</td></tr>
+   <tr><td class="where">Conector de Claude y ChatGPT</td><td class="old"><span>Tu prueba de Pro ha terminado</span> y la cuenta está en solo lectura</td><td class="new"><span>Tu cuenta no tiene un plan activo</span> y está en solo lectura</td></tr>
+   <tr><td class="where">Extensión de Chrome</td><td class="old"><span>7 días de Pro gratis. Sin tarjeta.</span></td><td class="new"><span>Con tu cuenta, la visión general de tu dominio. Desde 20 €/mes.</span></td></tr>
+   <tr><td class="where">Plugin de WordPress</td><td class="old">«Analizar» <span>empieza 7 días de Pro gratis</span>.</td><td class="new">«Analizar» <span>te lleva a crear tu cuenta y elegir plan</span>.</td></tr>
+   <tr><td class="where">Afiliados</td><td class="old"><span>Prueba Pro 7 días gratis.</span> Si contrata Pro, la cuenta queda asociada a ti.</td><td class="new">Si contrata Pro <span>con tu enlace</span>, la cuenta queda asociada a ti.</td></tr>
+   <tr><td class="where">Datos para Google (JSON-LD)</td><td class="old">Desde el plan Starter, mensual. <span>Todas las cuentas empiezan con 7 días de Pro gratis, sin tarjeta.</span></td><td class="new">Desde el plan Starter, mensual, <span>sin permanencia</span>.</td></tr>
+  </tbody>
+ </table></div>
+</section>
+
+<section class="sec">
+ <h2>Lo que tienes que decidir o hacer tú</h2>
+ <div class="two">
+  <div class="card stack" style="display:grid;gap:10px"><h3>Decisiones</h3>
+   <ul class="clean">
+    <li><b>Cuentas en prueba:</b> A, B o C (recomiendo A).</li>
+    <li><b>Informe gratis (/gratis/informe-geo):</b> es gratis y no es el comprobador. Recomiendo mantenerlo: no da acceso a la consola y es la entrada a una llamada. Si prefieres quitarlo, se retira con su banda en blog y portada.</li>
+    <li><b>Comprobador de comercio agéntico:</b> también es abierto y sin registro, así que entra en «lo gratis que queda», junto al de ChatGPT.</li>
+    <li><b>App de Android:</b> Google Play no deja vender dentro. Una cuenta nueva creada en la app verá «Esta cuenta todavía no tiene un plan activo» sin precio ni enlace a pagar. Alternativa: quitar el registro dentro de la app.</li>
+   </ul>
+  </div>
+  <div class="card" style="display:grid;gap:10px"><h3>Pasos tuyos tras el merge</h3>
+   <ul class="clean">
+    <li><b>Aplicar la migración 0050</b> en Supabase el mismo día: hace que un alta nueva nazca sin plan y sin prueba. Mientras no esté, las altas siguen recibiendo los 7 días (no se rompe nada).</li>
+    <li><b>Subir la extensión y el plugin nuevos</b> a la tienda de Chrome, Edge y WordPress.org (solo cambia ese texto).</li>
+    <li><b>Ficha de la tienda de Chrome:</b> quitar «Prueba Pro 7 días gratis, sin tarjeta».</li>
+    <li><b>Anuncios y LinkedIn:</b> ninguno puede seguir diciendo «7 días gratis». Reviso la hoja de marketing y te digo cuáles.</li>
+   </ul>
+  </div>
+ </div>
+ <p style="color:var(--ink-3);font-size:13.5px">Para después, si quieres: un correo a quien se registra y no paga en 24 h, y reordenar el embudo de /admin/panel (pago antes del primer escaneo). No van en este PR.</p>
+</section>
+
+</div>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+ function show(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+ tabs.forEach(function(b,i){
+  b.addEventListener('click',function(){show(b)});
+  b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n);});
+ });
+})();
+</script>

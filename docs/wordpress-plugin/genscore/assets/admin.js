@@ -73,7 +73,7 @@
   }
   function lock() { return '<span class="gs-lock">' + ic("i-shield") + "</span>"; }
   /* Already a GenScore customer: connect. Not yet: analyse the domain (7-day Pro trial). */
-  function domainCta(where) { return '<div class="gs-acts">' + connectBtn("gs-btn gs-ink") + ext(D.links.analyze.replace("utm_content=analizar", "utm_content=" + where), "Analizar <b>&nbsp;" + esc(D.site.domain) + "</b>", "gs-btn gs-line") + '</div><p class="gs-more">¿Aún sin cuenta? «Analizar» empieza 7 días de Pro gratis.</p>'; }
+  function domainCta(where) { return '<div class="gs-acts">' + connectBtn("gs-btn gs-ink") + ext(D.links.analyze.replace("utm_content=analizar", "utm_content=" + where), "Analizar <b>&nbsp;" + esc(D.site.domain) + "</b>", "gs-btn gs-line") + '</div><p class="gs-more">¿Aún sin cuenta? «Analizar» te lleva a crear tu cuenta y elegir plan.</p>'; }
 
   /* ---------------- robots.txt, read the same way as the extension ---------------- */
   function switchAllowed(id) {

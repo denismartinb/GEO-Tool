@@ -272,7 +272,7 @@ ${GEO_SCORE_DEFINITION}`);
 
 URL: ${url("/precios")}
 
-Todas las cuentas nuevas empiezan con 7 días de Pro gratis, sin tarjeta.
+Para usar la consola hay que contratar un plan: pago mensual, sin permanencia. La comprobación de ChatGPT de /gratis/aparece-mi-marca-en-chatgpt es gratuita y sin registro.
 
 ${SELLABLE_PLANS.map((p) => `- ${p.name}: ${planPrice(p)} — ${p.tagline}.`).join("\n")}`);
 

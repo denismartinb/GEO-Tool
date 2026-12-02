@@ -512,33 +512,22 @@ describe("baja en un clic en los correos opcionales", () => {
 });
 
 /**
- * LIFECYCLE-TRIAL-1 (log §233). The welcome used to promise "Te avisaremos
- * antes" with no email behind it. It now names the real end date, and only
- * promises the warning while the trial emails are switched on.
+ * NO-TRIAL-1 (log §476). There is no trial any more: the welcome asks the new
+ * account to choose a plan and never promises free days.
  */
 describe("bienvenida", () => {
-  afterEach(() => {
-    delete process.env.LIFECYCLE_EMAILS_ENABLED;
-    delete process.env.EMAIL_UNSUBSCRIBE_SECRET;
+  it("asks to choose a plan and links to «Elige tu plan»", async () => {
+    await sendWelcomeEmail(CUSTOMER);
+    const { html, subject } = lastPayload();
+    expect(subject).toContain("elige tu plan");
+    expect(html).toContain("/dashboard/elegir-plan");
+    expect(html).toContain("Elegir mi plan");
   });
 
-  it("names the trial's real end date and asks to add the domain", async () => {
-    await sendWelcomeEmail(CUSTOMER, new Date("2026-09-28T10:00:00Z"));
-    const { html } = lastPayload();
-    expect(html).toContain("5 de octubre");
-    expect(html).toContain("Añadir mi dominio");
-  });
-
-  it("does not promise a warning while the trial emails are off", async () => {
-    await sendWelcomeEmail(CUSTOMER, new Date("2026-09-28T10:00:00Z"));
-    expect(lastPayload().html).not.toContain("Te avisaremos");
-  });
-
-  it("promises it once they are on", async () => {
-    process.env.LIFECYCLE_EMAILS_ENABLED = "true";
-    process.env.EMAIL_UNSUBSCRIBE_SECRET = "test-secret-with-enough-entropy-000000";
-    await sendWelcomeEmail(CUSTOMER, new Date("2026-09-28T10:00:00Z"));
-    expect(lastPayload().html).toContain("Te avisaremos el día antes");
+  it("never promises a trial, free days or no card", async () => {
+    await sendWelcomeEmail(CUSTOMER);
+    const { html, subject } = lastPayload();
+    expect(`${subject} ${html}`).not.toMatch(/prueba|7 días|sin tarjeta/i);
   });
 });
 

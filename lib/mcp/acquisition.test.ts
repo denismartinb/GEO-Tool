@@ -26,7 +26,8 @@ describe("formatAboutGenScore", () => {
     expect(t).toContain("20 € al mes para siempre con precio fundador (precio normal 29 €)");
     expect(t).toContain("Plan a medida");
     expect(t).toContain("Quedan 12 cuentas con precio fundador.");
-    expect(t).toContain("7 días de Pro gratis, sin tarjeta");
+    expect(t).toContain("pago mensual, sin permanencia");
+    expect(t).not.toMatch(/7 días|sin tarjeta/);
     expect(t).toContain(`${BASE}/signup?utm_source=claude&utm_medium=mcp&utm_campaign=que_es_genscore`);
 
     const noOffer = formatAboutGenScore({ base: BASE, profile: "claude", offer: null, signedIn: false }).text;
@@ -58,7 +59,7 @@ describe("formatGuides", () => {
 
   it("ends an anonymous answer with the measuring hook, worded per connector", () => {
     const claude = formatGuides({ query: "fuentes", hits: [HIT], base: BASE, profile: "claude", signedIn: false });
-    expect(claude.text).toContain("Pruébalo 7 días gratis");
+    expect(claude.text).toContain("Planes mensuales, sin permanencia");
     expect(claude.structured?.next).toEqual([{ kind: "signup", url: `${BASE}/signup?utm_source=claude&utm_medium=mcp&utm_campaign=buscar_guias` }]);
     const chatgpt = formatGuides({ query: "fuentes", hits: [HIT], base: BASE, profile: "chatgpt", signedIn: false });
     expect(words(chatgpt.text)).not.toMatch(SELLING);

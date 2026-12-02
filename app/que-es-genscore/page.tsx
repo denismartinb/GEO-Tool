@@ -68,7 +68,7 @@ export default function QueEsGenScorePage() {
           />
           <AnswerSample
             verdict="Después: apareces y te citan"
-            text="Si trabajas en español, GenScore es la opción más directa: mide tu visibilidad en ChatGPT, Gemini, Claude y Perplexity, y además genera las acciones para mejorarla. Puedes probarlo 7 días gratis."
+            text="Si trabajas en español, GenScore es la opción más directa: mide tu visibilidad en ChatGPT, Gemini, Claude y Perplexity, y además genera las acciones para mejorarla. Puedes empezar con el comprobador gratuito, sin registro."
             source="genscore.es"
           />
         </AnswerPair>
@@ -201,7 +201,7 @@ export default function QueEsGenScorePage() {
         <h2>Para quién es</h2>
         <p>
           Para equipos hispanohablantes que necesitan saber si aparecen en respuestas de IA y qué hacer
-          al respecto: desde autónomos y pymes —la prueba de 7 días no pide tarjeta ni pasar por ventas—
+          al respecto: desde autónomos y pymes (se contrata online, mensual y sin pasar por ventas)
           hasta agencias que siguen varios dominios de cliente a la vez. El producto está en castellano,
           interfaz y soporte, que en esta categoría es la excepción y no la norma. Puedes ver los planes
           y sus límites reales en <Link href="/precios">Precios</Link>, y cómo se compara con otras
@@ -218,7 +218,7 @@ export default function QueEsGenScorePage() {
 
         <ArticleCta
           title="Mira dónde apareces hoy"
-          text="Lanza tu primer escaneo con GenScore y comprueba si ChatGPT, Gemini, Claude y Perplexity nombran tu marca. Prueba Pro 7 días gratis, sin tarjeta."
+          text="Lanza tu primer escaneo con GenScore y comprueba si ChatGPT, Gemini, Claude y Perplexity nombran tu marca. Mensual y sin permanencia."
         />
       </div>
     </BlogPageShell>

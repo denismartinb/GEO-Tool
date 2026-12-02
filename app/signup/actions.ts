@@ -87,9 +87,9 @@ export async function signup(formData: FormData) {
     redirect(`/signup?error=${encodeURIComponent(message)}`);
   }
 
-  // Every account starts on a 7-day Pro trial regardless of which /precios
-  // CTA was clicked (0017_reverse_trial.sql's handle_new_user) — there is no
-  // per-plan signup choice anymore.
+  // NO-TRIAL-1 (log §476): every new account starts without a plan
+  // (0050_signup_without_trial.sql) and picks one on «Elige tu plan» before
+  // its first domain; the plan chosen on /precios waits in localStorage.
   //
   // With Supabase's "Confirm email" setting ON, signUp() returns no session
   // until the user clicks the confirmation link — sending the welcome email

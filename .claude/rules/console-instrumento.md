@@ -166,6 +166,19 @@ trazable a `docs/brand/design-decisions-log.md` §349.
   (`getActivePromoPlanIds`); nunca un descuento fijo en el texto.
 - **El aviso de primera entrada vive en `localStorage`**: sin migración no hay
   marca por cuenta.
+- **Desde NO-TRIAL-1 (log §476) dicen «Sin plan activo»**, nunca «prueba
+  terminada», y sólo salen con proyectos (`showsNoPlanPieces`). Una cuenta
+  `free` sin proyectos va a «Elige tu plan».
+
+## Elige tu plan (NO-TRIAL-1, log §476)
+
+- **La puerta es `needsPlanChoice`** (plan efectivo `free` y cero proyectos),
+  aplicada en `/dashboard` y en `/dashboard/projects/new`. No se calcula otra.
+- **Pantalla completa como el alta de dominio**: el marco se aparta por CSS
+  (`.sc-chooseplan`), también la barra móvil y la franja.
+- **Sólo Starter y Pro van a Stripe**, con `createCheckoutSession(plan,
+  "onboarding")`; Agencia a `/demo`. El precio fundador sólo si Stripe lo
+  confirma. Dentro de la app de Android no hay precios ni pago.
 
 ## Ajustes (F8c, log §369)
 

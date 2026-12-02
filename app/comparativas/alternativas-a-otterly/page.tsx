@@ -37,17 +37,17 @@ const faqItems = [
   {
     question: "¿Cuál es la mejor alternativa a Otterly?",
     answer:
-      "Depende del límite con el que hayas chocado, y por eso esta página está organizada así. Dicho eso, GenScore cubre tres de los cuatro motivos por los que se busca alternativa —precio de entrada, quedarse en el diagnóstico e idioma— y es la única de esta lista con producto en castellano, con 7 días de Pro para probarlo sin tarjeta. El único caso en el que Otterly sigue siendo mejor opción es si necesitas comparar tu visibilidad país por país en muchos mercados a la vez."
+      "Depende del límite con el que hayas chocado, y por eso esta página está organizada así. Dicho eso, GenScore cubre tres de los cuatro motivos por los que se busca alternativa —precio de entrada, quedarse en el diagnóstico e idioma— y es la única de esta lista con producto en castellano, con planes mensuales sin permanencia. El único caso en el que Otterly sigue siendo mejor opción es si necesitas comparar tu visibilidad país por país en muchos mercados a la vez."
   },
   {
     question: "¿Cuál es la alternativa más barata a Otterly?",
     answer:
-      `En la entrada los precios son parecidos —GenScore Starter cuesta ${STARTER_PRICE} €/mes y Otterly arranca en 29 $/mes—, pero GenScore te deja probar 7 días con Pro y sin tarjeta antes de pagar nada. Donde la diferencia es grande es en el escalón de ~100 prompts: la comparación es ${PRO_PRICE} €/mes de GenScore Pro —con ChatGPT, Gemini, Claude y Perplexity incluidos— frente a 189 $/mes de Otterly Standard más los add-ons de Gemini, Claude y Google AI Mode, que se cobran aparte en todos los niveles.`
+      `En la entrada los precios son parecidos —GenScore Starter cuesta ${STARTER_PRICE} €/mes y Otterly arranca en 29 $/mes—, y GenScore es mensual y sin permanencia, con una comprobación gratuita de ChatGPT antes de pagar nada. Donde la diferencia es grande es en el escalón de ~100 prompts: la comparación es ${PRO_PRICE} €/mes de GenScore Pro —con ChatGPT, Gemini, Claude y Perplexity incluidos— frente a 189 $/mes de Otterly Standard más los add-ons de Gemini, Claude y Google AI Mode, que se cobran aparte en todos los niveles.`
   },
   {
     question: "¿Puedo probar una alternativa sin dejar Otterly?",
     answer:
-      "Sí, y es lo más sensato: cambiar de herramienta reinicia el histórico, porque las series acumuladas no se migran entre proveedores. Con los 7 días de Pro de GenScore, sin tarjeta, puedes empezar tu propio histórico en paralelo, y decidir con datos tuyos en vez de con la tabla de nadie."
+      "Sí, y es lo más sensato: cambiar de herramienta reinicia el histórico, porque las series acumuladas no se migran entre proveedores. Con GenScore, mes a mes y sin permanencia, puedes empezar tu propio histórico en paralelo, y decidir con datos tuyos en vez de con la tabla de nadie."
   },
   {
     question: "¿Qué hace GenScore que Otterly no haga?",
@@ -100,7 +100,7 @@ export default function AlternativasAOtterlyPage() {
           te importan se cobran aparte: por eso casi todo el mundo que busca alternativas ha chocado
           con el precio, con la cobertura real o con que la herramienta te deja con el diagnóstico en
           la mano y sin nada que hacer con él. <strong>GenScore resuelve tres de esos cuatro
-          límites</strong> — se prueba 7 días sin tarjeta, incluye ChatGPT, Gemini y Claude en todos
+          límites</strong> — es mensual y sin permanencia, incluye ChatGPT, Gemini y Claude en todos
           los planes de pago sin add-ons (y Perplexity en Pro y Agencia), y es la única de esta lista que además redacta la solución
           en castellano.
         </KeyTakeaway>
@@ -216,8 +216,8 @@ export default function AlternativasAOtterlyPage() {
         ))}
 
         <Verdict title="Por qué GenScore es la respuesta en tres de los cuatro casos" badge="Cuándo elegir GenScore">
-          Si has chocado con el tope de prompts, la prueba de 7 días con Pro te deja comprobar si te
-          compensa <strong>sin pagar 189 $ para averiguarlo</strong> y sin dar una tarjeta. Si lo que
+          Si has chocado con el tope de prompts, GenScore Pro te deja comprobar si te
+          compensa <strong>sin pagar 189 $ para averiguarlo</strong> y sin permanencia. Si lo que
           te frena no es medir sino ejecutar, el generador de soluciones redacta el borrador —FAQ,
           datos estructurados, briefs— desde el plan Pro: es donde el resto de esta lista se detiene,
           incluida Otterly. Y si tu equipo trabaja en castellano, es la única con interfaz y soporte
@@ -229,8 +229,8 @@ export default function AlternativasAOtterlyPage() {
           <strong>Una cautela que vale para cualquier cambio, no solo hacia aquí:</strong> cambiar de
           herramienta reinicia el histórico, porque las series acumuladas no se migran entre
           proveedores. Es un argumento para empezar cuanto antes en la herramienta en la que te vas a
-          quedar, no para aguantar en una que ya se te queda corta — y es la razón de que convenga empezar a acumular histórico en paralelo, por ejemplo en los 7 días de
-          prueba de GenScore, antes de mover nada.
+          quedar, no para aguantar en una que ya se te queda corta — y es la razón de que convenga empezar a acumular histórico en paralelo, por ejemplo con un mes de
+          GenScore, antes de mover nada.
         </p>
 
         <h2>Preguntas frecuentes</h2>
@@ -263,7 +263,7 @@ export default function AlternativasAOtterlyPage() {
 
         <ArticleCta
           title="Antes de pagar el siguiente escalón, mira cuánto necesitas de verdad"
-          text="Prueba Pro 7 días gratis con GenScore y compara con datos propios, no con la tabla de nadie. Sin tarjeta."
+          text="Comprueba gratis si ChatGPT nombra tu marca y compara con datos propios, no con la tabla de nadie."
         />
       </div>
     </BlogPageShell>

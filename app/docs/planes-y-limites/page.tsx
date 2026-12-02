@@ -57,11 +57,12 @@ export default function PlanesYLimitesPage() {
       </table>
       </div>
 
-      <h2>La prueba de 7 días</h2>
+      <h2>Sin prueba gratuita, sin permanencia</h2>
       <p>
-        Toda cuenta nueva empieza con 7 días de Pro completo, sin tarjeta. Si al terminar no contratas,
-        no se te cobra nada: la cuenta pasa a solo lectura, con tus dominios, escaneos y recomendaciones
-        intactos, pero sin escaneos nuevos ni dominios nuevos hasta que elijas un plan.
+        Para usar la consola se contrata un plan al crear la cuenta. Es mensual y se cancela cuando quieras:
+        al cancelar, la cuenta pasa a solo lectura, con tus dominios, escaneos y recomendaciones intactos,
+        pero sin escaneos nuevos ni dominios nuevos hasta que elijas un plan. Lo gratuito es el comprobador
+        abierto, sin registro.
       </p>
 
       <h2>Qué cambia al subir de plan</h2>

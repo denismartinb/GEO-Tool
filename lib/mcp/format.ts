@@ -86,7 +86,7 @@ export function formatPlanNotice(profile: McpProfile = "claude"): ToolText {
   }
   return {
     text:
-      "Tu prueba de Pro ha terminado y la cuenta está en solo lectura, así que GenScore no comparte sus datos desde el chat. " +
+      "Tu cuenta no tiene un plan activo y está en solo lectura, así que GenScore no comparte sus datos desde el chat. " +
       "Esto no significa que no existan datos: el acceso está limitado. " +
       "Puedes ver qué incluye cada plan en https://www.genscore.es/precios.",
     structured: { state: "plan_required" }

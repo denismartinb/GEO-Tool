@@ -6,6 +6,10 @@ import "@/app/ins/auth.css";
 import { AuthHead, AuthPage } from "@/components/ins/auth/page";
 import { EntryForm } from "@/components/ins/auth/entry-form";
 import { PendingDomainFromQuery } from "@/components/ins/auth/pending-domain-from-query";
+import { PendingPlanFromQuery } from "@/components/ins/auth/pending-plan-from-query";
+import { SELLABLE_PLANS, resolveShownPromoPrice } from "@/app/pricing/plans-data";
+import { getFounderOffer } from "@/lib/stripe";
+import { isPendingPlanId } from "@/lib/onboarding/pending-plan";
 import { createClient } from "@/lib/supabase/server";
 import { signInWithGoogle } from "@/app/login/actions";
 import { signup } from "./actions";
@@ -24,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 
-export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; dominio?: string | string[] }> }) {
+export default async function SignupPage({ searchParams }: { searchParams: Promise<{ error?: string; dominio?: string | string[]; plan?: string | string[] }> }) {
   const params = await searchParams;
 
   const supabase = await createClient();
@@ -33,10 +37,26 @@ export default async function SignupPage({ searchParams }: { searchParams: Promi
   } = await supabase.auth.getUser();
   if (user) redirect("/dashboard");
 
+  // NO-TRIAL-1 (log §476): the plan picked on /precios travels with the signup
+  // (localStorage, like the domain) and is named here, with the founder price
+  // only when Stripe confirms it.
+  const planParam = typeof params.plan === "string" && isPendingPlanId(params.plan) ? params.plan : null;
+  const chosenPlan = planParam ? SELLABLE_PLANS.find((p) => p.id === planParam) : undefined;
+  const chosenPromo = chosenPlan
+    ? resolveShownPromoPrice({ plan: chosenPlan, promoPlanIds: (await getFounderOffer()).planIds })
+    : null;
+
   return (
     <AuthPage>
       <PendingDomainFromQuery domain={typeof params.dominio === "string" ? params.dominio : undefined} />
-      <AuthHead title="Crea tu cuenta">7 días de Pro gratis, sin tarjeta.</AuthHead>
+      <PendingPlanFromQuery plan={planParam ?? undefined} />
+      <AuthHead title="Crea tu cuenta">Después eliges plan. Pago mensual, sin permanencia.</AuthHead>
+      {chosenPlan ? (
+        <p className="au-plan">
+          Plan elegido: <b>{chosenPlan.name}</b> · {chosenPromo ? chosenPromo.price : chosenPlan.price} €/mes
+          {chosenPromo ? " con precio fundador" : ""}
+        </p>
+      ) : null}
       <EntryForm mode="signup" action={signup} googleAction={signInWithGoogle} error={params.error} />
       <p className="au-alt">
         ¿Ya tienes cuenta? <Link href="/login">Inicia sesión</Link>

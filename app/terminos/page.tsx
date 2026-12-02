@@ -96,8 +96,8 @@ export default async function TerminosPage() {
       <h2 id="cancelacion">Cancelación</h2>
       <p>
         Puedes eliminar tu cuenta y tus proyectos en cualquier momento desde la propia aplicación.
-        La eliminación de un proyecto es permanente. Ni durante la prueba gratuita ni en los planes
-        mensuales existe compromiso de permanencia.
+        La eliminación de un proyecto es permanente. Los planes son mensuales y no
+        tienen compromiso de permanencia.
       </p>
 
       <h2>Limitación de responsabilidad</h2>
