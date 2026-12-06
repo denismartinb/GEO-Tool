@@ -79,14 +79,14 @@ export function formatPlanNotice(profile: McpProfile = "claude"): ToolText {
   if (profile === "chatgpt") {
     return {
       text:
-        "Esta cuenta de GenScore está en solo lectura, así que GenScore no comparte sus datos desde el chat. " +
+        "Esta cuenta de GenScore no tiene acceso a sus datos ahora mismo, así que GenScore no los comparte desde el chat. " +
         "Esto no significa que no existan datos: el acceso está limitado. Más información en https://www.genscore.es/precios.",
       structured: { state: "plan_required" }
     };
   }
   return {
     text:
-      "Tu cuenta no tiene un plan activo y está en solo lectura, así que GenScore no comparte sus datos desde el chat. " +
+      "Tu cuenta no tiene un plan activo, así que GenScore no comparte sus datos desde el chat. " +
       "Esto no significa que no existan datos: el acceso está limitado. " +
       "Puedes ver qué incluye cada plan en https://www.genscore.es/precios.",
     structured: { state: "plan_required" }

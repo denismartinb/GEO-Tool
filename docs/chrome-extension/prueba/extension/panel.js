@@ -127,7 +127,7 @@
   function A() {
     if (isSample()) return SAMPLE;
     const p = S.proj[curDom()];
-    if (!p || p === "loading" || p === "error") return null;
+    if (!p || p === "loading" || p === "error" || p === "noplan") return null;
     const engines = {};
     for (const e of p.engines) if (ENGKEY[e.provider]) engines[ENGKEY[e.provider]] = pct(e.mentionShare);
     const card = p.agentic && p.agentic.kind === "card" ? p.agentic : null;
@@ -223,7 +223,7 @@
   function gscOwnPage() {
     if (!S.real) return `<div class="mh">Search Console</div>${gscInvite()}`;
     const p = S.proj[curDom()];
-    if (!p || p === "loading") return "";
+    if (!p || p === "loading" || p === "noplan") return "";
     const g = typeof p === "object" ? p.searchConsole : null;
     if (g && g.state === "connected") {
       const pg = gscPage();
@@ -248,6 +248,8 @@
   /* the Puntuación GEO while /api/ext/project loads, or when it failed */
   function heroDom() {
     const p = S.proj[curDom()];
+    /* NO-FREE-CONSOLE-1 (log §477): an account without a plan gets no figures (402 plan_required) */
+    if (p === "noplan") return `<div class="paused" style="min-height:240px"><span class="ring">${ic("shield")}</span><h2>Tu cuenta no tiene un plan activo</h2><p>Tus datos siguen guardados. Con un plan vuelves a verlos aquí y en la consola.</p><button class="btn line sm" data-act="open" data-to="/dashboard/elegir-plan" data-c="noplan" style="margin-top:14px">Elegir plan${ic("arrowr", "sm")}</button></div>`;
     return `<div class="paused" style="min-height:240px"><span class="ring ${p === "error" ? "" : "spin"}">${p === "error" ? ic("warn") : svgGs(30)}</span><h2>${p === "error" ? "No hemos podido leer tu dominio" : "Leyendo tu dominio"}</h2>${p === "error" ? `<button class="btn line sm" data-act="reload-proj" style="margin-top:14px">Reintentar</button>` : ""}</div>`;
   }
 
@@ -588,7 +590,7 @@
      the page note uses; the gauges are the three audit blocks. */
   function webBlock(sc, f) {
     const p = S.proj[curDom()], au = audOf();
-    if (!au) return { hero: `<div class="calm">${svgGs(16)}<span>${isSample() ? "La cuenta de ejemplo no trae auditorías de la web." : p === "loading" || p == null ? "Leyendo las auditorías de tu web." : p === "error" ? "No hemos podido leer las auditorías de tu web." : "GenScore todavía no ha auditado tu web. La auditoría se hace sola tras cada escaneo."}</span></div>`, lanes: "", body: "", cards: "" };
+    if (!au) return { hero: `<div class="calm">${svgGs(16)}<span>${isSample() ? "La cuenta de ejemplo no trae auditorías de la web." : p === "loading" || p == null ? "Leyendo las auditorías de tu web." : p === "error" ? "No hemos podido leer las auditorías de tu web." : p === "noplan" ? "Con un plan activo verás aquí las auditorías de tu web." : "GenScore todavía no ha auditado tu web. La auditoría se hace sola tras cada escaneo."}</span></div>`, lanes: "", body: "", cards: "" };
     const B = (key) => au.blocks.find((b) => b.key === key);
     const bl = [["ia", "geo"], ["google", "seo"], ["agent", "agent"]].filter(([, b]) => B(b));
     const v = au.readiness;
@@ -618,7 +620,7 @@
     if (k === "ia") ill = `<div class="eng1 ghost">${EK.map((e) => `<div class="c" data-tip="${ENG[e].n}"><svg class="l" aria-hidden="true"><use href="#e-${e}"/></svg><b class="q"></b><span class="n">${ENG[e].n}</span><span class="tb"><i></i></span></div>`).join("")}</div><div class="xk ghost">${[86, 64, 52, 38].map((w, i) => `<div class="xq${i === 1 ? " me" : ""}"><span class="ps num">${i + 1}</span><span class="fav gh"></span><span class="q" style="width:${70 - i * 8}%"></span><span class="tb"><i style="width:${w}%"></i></span><span></span></div>`).join("")}</div>`;
     else if (k === "google") ill = `<div class="gseo ghost"><span class="aur"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" class="t"/></svg></span><div>${[92, 74, 84].map((w) => `<span class="q" style="width:${w}%"></span>`).join("")}</div></div>`;
     else ill = `<div class="ag4 ghost">${["Descubrimiento", "Comprensión", "Confianza", "Compra"].map((n) => gauge({ v: null, cls: "", nm: n, st: "", tag: "div" })).join("")}</div>`;
-    return `<div class="tz"><div class="ill">${ill}<span class="lk">${ic("shield", "sm")}</span></div><b class="h">${T[0]}</b><p>${T[1]}</p><button class="btn ink" data-act="open" data-to="/login" data-c="tz-login">Identifícate gratis${ic("arrowr", "sm")}</button></div>`;
+    return `<div class="tz"><div class="ill">${ill}<span class="lk">${ic("shield", "sm")}</span></div><b class="h">${T[0]}</b><p>${T[1]}</p><button class="btn ink" data-act="open" data-to="/login" data-c="tz-login">Identifícate en GenScore${ic("arrowr", "sm")}</button></div>`;
   }
   function techSection(f, sc, rel) {
     const scoped = rel === "own" || rel === "none";
@@ -640,7 +642,7 @@
       body = LK.map(([k]) => laneBox(k, () => teaser(k))).join("");
       if (LK.some(([k]) => S.lane === k)) cards = "";
       else
-      cards = `<div class="lkcta"><p><b>Toda tu web, no solo esta página.</b> Las tres auditorías con cada punto de mejora, gratis con tu cuenta.</p><button class="btn ink" data-act="open" data-to="/login" data-c="web-login">Identifícate en GenScore${ic("arrowr", "sm")}</button></div>`;
+      cards = `<div class="lkcta"><p><b>Toda tu web, no solo esta página.</b> Las tres auditorías con cada punto de mejora, con tu cuenta de GenScore.</p><button class="btn ink" data-act="open" data-to="/login" data-c="web-login">Identifícate en GenScore${ic("arrowr", "sm")}</button></div>`;
     } else {
       ({ hero, lanes, body, cards } = webBlock(sc, f));
     }
@@ -860,7 +862,7 @@
     const r = await Env.api(`/api/ext/project?domain=${encodeURIComponent(d)}${url ? `&url=${encodeURIComponent(url)}` : ""}`);
     if (S.projKey[d] !== key) return;
     if (r.status === 401) { S.real = null; draw(); return; }
-    S.proj[d] = r.status === 200 && r.body ? r.body : "error";
+    S.proj[d] = r.status === 200 && r.body ? r.body : r.status === 402 ? "noplan" : "error";
     draw();
   }
 

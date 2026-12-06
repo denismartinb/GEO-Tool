@@ -158,22 +158,26 @@ trazable a `docs/brand/design-decisions-log.md` §349.
   de 1100 px, debajo. Sus clases no pueden llamarse `nf-scene`: el piloto la
   usa para asegurar que la consola no sirve la 404 de marketing.
 
-## Prueba terminada (F8b, log §367)
+## Prueba terminada (F8b, log §367) — retirada
 
-- **Las piezas dependen de `planId === "free"` del marco**, no de una
-  consulta propia. La franja (única pieza en todas las anchuras) y la tarjeta del menú no se pueden cerrar.
-- **El precio fundador se cita sólo si Stripe lo confirma**
-  (`getActivePromoPlanIds`); nunca un descuento fijo en el texto.
-- **El aviso de primera entrada vive en `localStorage`**: sin migración no hay
-  marca por cuenta.
-- **Desde NO-TRIAL-1 (log §476) dicen «Sin plan activo»**, nunca «prueba
-  terminada», y sólo salen con proyectos (`showsNoPlanPieces`). Una cuenta
-  `free` sin proyectos va a «Elige tu plan».
+- **Desde NO-FREE-CONSOLE-1 (log §477) no hay consola de solo lectura**, así
+  que la franja «Sin plan activo», el aviso de primera entrada y la tarjeta del
+  menú se retiraron. No vuelvas a pintar piezas para una cuenta `free` dentro
+  del marco: esa cuenta sólo ve «Elige tu plan» y Ajustes.
 
-## Elige tu plan (NO-TRIAL-1, log §476)
+## Elige tu plan (NO-TRIAL-1, log §476; NO-FREE-CONSOLE-1, log §477)
 
-- **La puerta es `needsPlanChoice`** (plan efectivo `free` y cero proyectos),
-  aplicada en `/dashboard` y en `/dashboard/projects/new`. No se calcula otra.
+- **La puerta es `needsPlanChoice`**: plan efectivo `free`, con o sin
+  proyectos (§477). La aplican `/dashboard`, `/dashboard/projects/new`,
+  `/dashboard/domains`, `/dashboard/notifications` y el layout de
+  `app/dashboard/projects/[projectId]/` con `redirectWithoutPlan`. Una pantalla
+  nueva de consulta fuera de un proyecto la llama también. No se calcula otra.
+- **Sin plan siguen abiertos «Elige tu plan» y Ajustes** (facturas, borrar la
+  cuenta, cambiar de plan). Nada se borra: al pagar, la cuenta vuelve a sus
+  dominios. Con dominios, la pantalla los enseña y tras pagar lleva a la
+  consola, no al asistente.
+- **`/api/ext/project` responde 402 `plan_required`** a una cuenta sin plan;
+  la extensión y el plugin lo dicen sin cifras.
 - **Pantalla completa como el alta de dominio**: el marco se aparta por CSS
   (`.sc-chooseplan`), también la barra móvil y la franja.
 - **Sólo Starter y Pro van a Stripe**, con `createCheckoutSession(plan,

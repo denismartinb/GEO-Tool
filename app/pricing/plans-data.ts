@@ -105,21 +105,22 @@ export type Plan = {
 export const PLANS: Plan[] = [
   {
     // TRIAL-ONLY-1: no se vende (ver `SELLABLE_PLANS`). Es el estado de una
-    // cuenta cuya prueba de Pro terminó sin contratar, o cuya suscripción se
-    // canceló: entra y ve sus datos, pero no escanea.
+    // cuenta sin plan: nueva sin pagar, prueba antigua terminada o suscripción
+    // cancelada. NO-FREE-CONSOLE-1 (log §477): sus datos se guardan, pero la
+    // consola está cerrada hasta que elija plan.
     id: "free",
     name: "Sin plan",
     price: 0,
-    priceLabel: "Solo lectura",
+    priceLabel: "Sin plan",
     period: "mes",
-    tagline: "Ves tus datos, sin escaneos nuevos",
+    tagline: "Tus datos se guardan, la consola está cerrada",
     who: "Cuenta sin plan activo",
     cta: "Elegir plan",
     ctaStyle: "ghost",
     highlights: [
-      "Tus dominios, escaneos y recomendaciones siguen aquí",
-      "Sin escaneos nuevos ni seguimiento automático",
-      "Elige un plan para volver a escanear"
+      "Tus dominios, escaneos y recomendaciones se guardan",
+      "Sin consola ni escaneos nuevos",
+      "Elige un plan para volver a tu consola"
     ],
     meter: { projects: "1", prompts: 10, engines: 1, refresh: "Sin escaneos" },
     caps: { projects: 1, prompts: 10, engines: 1 }

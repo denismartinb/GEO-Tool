@@ -113,6 +113,15 @@ describe("GET /api/ext/project", () => {
     expect((await project(req("domain=%3Cscript%3E"))).status).toBe(400);
   });
 
+  it("NO-FREE-CONSOLE-1: answers 402 plan_required to an account without a plan, without reading its data", async () => {
+    getUser.mockResolvedValue({ data: { user: USER } });
+    profileRow.mockReturnValue({ current_plan: "free", trial_ends_at: null, stripe_subscription_id: null, email: USER.email });
+    const res = await project(req("domain=marca.es"));
+    expect(res.status).toBe(402);
+    expect(await res.json()).toEqual({ error: "plan_required" });
+    expect(loadReportInput).not.toHaveBeenCalled();
+  });
+
   it("answers 404 for a domain that is not one of the account's projects", async () => {
     getUser.mockResolvedValue({ data: { user: USER } });
     const res = await project(req("domain=otra.es"));

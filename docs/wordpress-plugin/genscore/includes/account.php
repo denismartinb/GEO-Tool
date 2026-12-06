@@ -371,7 +371,7 @@ function genscore_is_connected() {
  * What the screen shows about the account, cached for GENSCORE_ACCOUNT_TTL.
  *
  * @param bool $fresh Skip the cache.
- * @return array { state: off|connected|not_found|expired|error, context?, project? }
+ * @return array { state: off|connected|not_found|no_plan|expired|error, context?, project? }
  */
 function genscore_account_data( $fresh = false ) {
 	if ( ! genscore_is_connected() ) {
@@ -402,6 +402,12 @@ function genscore_account_data( $fresh = false ) {
 	} elseif ( 404 === $proj['status'] ) {
 		$out = array(
 			'state'   => 'not_found',
+			'context' => $ctx['body'],
+		);
+	} elseif ( 402 === $proj['status'] ) {
+		// NO-FREE-CONSOLE-1 (log §477): the account has no plan, so GenScore shares no figures.
+		$out = array(
+			'state'   => 'no_plan',
 			'context' => $ctx['body'],
 		);
 	} else {

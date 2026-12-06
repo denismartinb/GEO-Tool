@@ -9,6 +9,7 @@ import { getWorkspaceCounters } from "@/lib/project-workspace";
 import { computeAccountScanState } from "@/lib/domains/account-scan-state";
 import { withAnalysisProgress } from "@/lib/scan/active-run-progress";
 import { requireUser } from "@/lib/auth";
+import { redirectWithoutPlan } from "@/lib/billing/require-plan";
 import { feedbackErrorMessages, feedbackSuccessMessages } from "@/lib/projects/feedback-messages";
 import { ACTIVE_PROJECT_COOKIE, resolveSelectedProject } from "@/lib/active-project-cookie";
 import { consoleMetadata } from "@/lib/seo/console-metadata";
@@ -121,6 +122,8 @@ export default async function DomainsPage({
 }: {
   searchParams: Promise<{ error?: string; success?: string; active?: string }>;
 }) {
+  // NO-FREE-CONSOLE-1 (log §477): no plan, no console.
+  await redirectWithoutPlan();
   const feedback = await searchParams;
   const { supabase } = await requireUser();
 

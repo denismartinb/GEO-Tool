@@ -19,10 +19,15 @@ export const maxDuration = 30;
  *
  * WP-PLUGIN-2 (log §432): the WordPress plugin reads the same payload with
  * the OAuth bearer token it got through `/oauth/consentir`.
+ *
+ * NO-FREE-CONSOLE-1 (log §477): an account without a plan gets no figures
+ * here, as in the console and the MCP connector. 402 `plan_required`, never
+ * a 404: the domain may well exist, the access is what is missing.
  */
 export async function GET(request: Request) {
   const account = await readExtRequestAccount(request);
   if (!account) return extJson({ error: "unauthenticated" }, 401);
+  if (account.planId === "free") return extJson({ error: "plan_required" }, 402);
 
   const params = new URL(request.url).searchParams;
   const domain = normalizeHost(params.get("domain"));

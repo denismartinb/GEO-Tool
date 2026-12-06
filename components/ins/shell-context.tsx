@@ -32,18 +32,7 @@ export type ShellData = {
   onTrial: boolean;
   /** `true` dentro de la app de Android: nada que venda (ANDROID-TWA-1, log §381). */
   inApp: boolean;
-  /** Planes que se ofrecen a una cuenta sin plan (`free`); vacío en el resto. */
-  trialEndedOffers: TrialEndedOffer[];
   signOutAction: () => Promise<void>;
-};
-
-export type TrialEndedOffer = {
-  id: string;
-  name: string;
-  price: number;
-  /** Precio fundador, sólo si el cupón de Stripe sigue activo con plazas. */
-  promoPrice: number | null;
-  note: string;
 };
 
 const ShellDataCtx = createContext<ShellData | null>(null);

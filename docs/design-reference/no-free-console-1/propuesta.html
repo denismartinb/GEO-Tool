@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consola cerrada sin plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: documento de decisión arriba, maquetas por pantalla (móvil y escritorio lado a lado) en el centro, tabla de textos y decisiones abajo. Tokens = consola «Instrumento». */
+:root{
+ --canvas:#eceef2;--surface:#ffffff;--surface-2:#f6f7f9;--surface-3:#eff1f4;
+ --ink:#0b1426;--ink-2:#3b4759;--ink-3:#5f6b7e;--ink-4:#9aa4b3;
+ --rule:#e3e6eb;--blue:#2563eb;--blue-ink:#1b4fd6;--blue-tint:#ecf2ff;--blue-soft:#c9dbff;
+ --warm:#c2410c;--warm-tint:#fff3eb;--pos:#0f7a54;--pos-tint:#e8f6ef;--del:#b42318;--del-tint:#fdecea;
+ --hero:#0b1426;--hero-ink:#eef2f8;
+ --font:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --canvas:#05080f;--surface:#0c121e;--surface-2:#111929;--surface-3:#162034;--ink:#eef2f8;--ink-2:#bcc6d6;--ink-3:#8c97aa;--ink-4:#5a6579;--rule:#1e2737;--blue:#5b93ff;--blue-ink:#8db4ff;--blue-tint:#13224a;--blue-soft:#24407c;--warm:#ff8f57;--warm-tint:#2a170d;--pos:#43d39a;--pos-tint:#0f2a20;--del:#ff8a80;--del-tint:#2c1210;--hero:#020409;--hero-ink:#eef2f8;color-scheme:dark}}
+:root[data-theme="dark"]{--canvas:#05080f;--surface:#0c121e;--surface-2:#111929;--surface-3:#162034;--ink:#eef2f8;--ink-2:#bcc6d6;--ink-3:#8c97aa;--ink-4:#5a6579;--rule:#1e2737;--blue:#5b93ff;--blue-ink:#8db4ff;--blue-tint:#13224a;--blue-soft:#24407c;--warm:#ff8f57;--warm-tint:#2a170d;--pos:#43d39a;--pos-tint:#0f2a20;--del:#ff8a80;--del-tint:#2c1210;--hero:#020409;--hero-ink:#eef2f8;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--canvas);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 80px;display:grid;gap:44px}
+h1,h2,h3{text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(28px,4.4vw,42px);font-weight:800;line-height:1.1}
+h2{font-size:22px;font-weight:750}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3)}
+.lead{font-size:17px;color:var(--ink-2);max-width:68ch}
+.sec{display:grid;gap:16px}
+.sec>p{color:var(--ink-2);max-width:72ch}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:20px}
+/* flujo */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.step{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px;display:grid;gap:6px;align-content:start;position:relative}
+.step .n{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+.step b{font-size:14px}
+.step span{font-size:13px;color:var(--ink-3)}
+.step.new{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-tint)}
+.step.new .tag{position:absolute;top:10px;right:10px}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:2px 7px;border-radius:99px;background:var(--blue-tint);color:var(--blue-ink);font-weight:500}
+.tag.warm{background:var(--warm-tint);color:var(--warm)}
+.tag.pos{background:var(--pos-tint);color:var(--pos)}
+@media (max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* pestañas de pantallas */
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink-2);padding:8px 13px;border-radius:99px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stage{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.stage .phone{justify-self:center}}
+.cap{font-family:var(--mono);font-size:11px;color:var(--ink-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.phone{width:300px;max-width:100%;border:9px solid #0b1426;border-radius:34px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -20px rgba(11,20,38,.35)}
+.desk{border:1px solid var(--rule);border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 20px 50px -24px rgba(11,20,38,.3);min-width:0}
+.bar{height:30px;background:#eef0f3;display:flex;align-items:center;gap:6px;padding:0 12px}
+.bar i{width:9px;height:9px;border-radius:50%;background:#d3d9e2;display:block}
+.bar span{margin-left:10px;font-family:var(--mono);font-size:10.5px;color:#5f6b7e;background:#fff;border-radius:6px;padding:2px 10px}
+/* maquetas: siempre claras, como el producto */
+.m{--mi:#0b1426;--mi2:#3b4759;--mi3:#5f6b7e;--mr:#e3e6eb;--mb:#2563eb;--mbt:#ecf2ff;--mp:#0f7a54;color:var(--mi);font-family:var(--font);font-size:12.5px;line-height:1.45;background:#fff}
+.m .pad{padding:18px}
+.m .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--mr)}
+.m .logo{font-weight:800;font-size:14px;letter-spacing:-.02em}
+.m .logo em{font-style:normal;color:var(--mb)}
+.m .navr{display:flex;gap:8px;align-items:center}
+.m .lnk{color:var(--mi2);font-size:11.5px}
+.m .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12px;background:var(--mi);color:#fff;border:0}
+.m .btn.blue{background:var(--mb)}
+.m .btn.ghost{background:#fff;color:var(--mi);border:1px solid var(--mr)}
+.m .btn.sm{padding:6px 10px;font-size:11px;border-radius:8px}
+.m .btn.full{width:100%}
+.m .h{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.m .sub{color:var(--mi3)}
+.m .note{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--mi2);font-size:11px}
+.m .note span::before{content:"✓ ";color:var(--mp);font-weight:700}
+.m .founder{background:var(--mbt);color:#1b4fd6;border-radius:9px;padding:8px 10px;font-size:11px;font-weight:600}
+.m .plans{display:grid;gap:10px}
+.m .plan{border:1px solid var(--mr);border-radius:12px;padding:13px;display:grid;gap:6px}
+.m .plan.sel{border:2px solid var(--mb);padding:12px}
+.m .plan .pn{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.m .price{font-size:22px;font-weight:800}
+.m .price s{font-size:13px;color:var(--mi3);font-weight:500;margin-right:6px}
+.m .price small{font-size:11px;color:var(--mi3);font-weight:500}
+.m .pill{font-family:var(--mono);font-size:9.5px;padding:2px 7px;border-radius:99px;background:var(--mbt);color:#1b4fd6}
+.m .feat{color:var(--mi2);font-size:11px}
+.m .field{border:1px solid var(--mr);border-radius:9px;padding:9px 11px;color:var(--mi3);font-size:12px}
+.m .stack{display:grid;gap:10px}
+.m .center{text-align:center}
+.m .muted{color:var(--mi3);font-size:10.5px}
+.m .strip{display:flex;align-items:center;gap:10px;background:#fff3eb;border-bottom:1px solid #fbd3bb;padding:9px 14px;font-size:11.5px}
+.m .strip .d{width:7px;height:7px;border-radius:50%;background:#c2410c;flex:none}
+.m .strip .t{flex:1}
+.m .side{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.m .side nav{border-right:1px solid var(--mr);padding:14px 12px;display:grid;gap:7px;align-content:start;background:#f6f7f9;color:var(--mi2);font-size:11px}
+.m .side nav b{color:var(--mi);font-size:13px;margin-bottom:6px}
+.m .ghostbox{border:1px dashed var(--mr);border-radius:10px;height:54px;background:#f6f7f9}
+.m .stripe{background:#f6f7f9;display:grid;grid-template-columns:1fr 1fr;min-height:300px}
+.m .stripe .l{padding:20px;display:grid;gap:8px;align-content:start}
+.m .stripe .r{background:#fff;padding:20px;display:grid;gap:9px;align-content:start;border-left:1px solid var(--mr)}
+.m .ok{width:38px;height:38px;border-radius:50%;background:#e8f6ef;color:var(--mp);display:grid;place-items:center;font-weight:800;font-size:18px;margin:0 auto}
+.m .hero{background:#0b1426;color:#eef2f8;padding:22px 18px;display:grid;gap:10px}
+.m .hero .sub{color:#bcc6d6}
+.m .hero .note{color:#bcc6d6}
+.m .hero .field{background:#fff}
+.m .dcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.m .chg{outline:2px dashed var(--warm);outline-offset:3px;border-radius:6px}
+.legend{font-size:12.5px;color:var(--ink-3);display:flex;gap:8px;align-items:center}
+.legend i{display:inline-block;width:18px;height:12px;border:2px dashed var(--warm);border-radius:4px}
+/* tabla de textos */
+.tbl{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:13.5px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--rule)}
+th{font-family:var(--mono);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td.where{width:18%;font-weight:600}
+td.old{width:38%;color:var(--del)}
+td.old span{background:var(--del-tint);text-decoration:line-through;text-decoration-thickness:1px;padding:1px 3px;border-radius:3px}
+td.new{width:44%;color:var(--ink)}
+td.new span{background:var(--pos-tint);padding:1px 3px;border-radius:3px}
+/* decisión */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.opts{grid-template-columns:minmax(0,1fr)}}
+.opt{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:18px;display:grid;gap:8px;align-content:start}
+.opt.rec{border-color:var(--pos);box-shadow:0 0 0 3px var(--pos-tint)}
+.opt p{color:var(--ink-2);font-size:14px}
+ul.clean{margin:0;padding-left:18px;display:grid;gap:7px;color:var(--ink-2);max-width:78ch}
+ul.clean b{color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+code{font-family:var(--mono);font-size:12.5px;background:var(--surface-3);padding:1px 5px;border-radius:4px}
+.m .doms{display:flex;flex-wrap:wrap;gap:6px}.m .doms span{font-family:var(--mono);font-size:10.5px;background:#f6f7f9;border:1px solid var(--mr);border-radius:99px;padding:3px 9px}</style></head><body>
+<div class="wrap">
+
+<header class="sec">
+ <div class="eyebrow">GenScore · propuesta · 6 dic 2026</div>
+ <h1>Sin plan activo, no hay consola</h1>
+ <p class="lead">Hoy, quien terminó la prueba o canceló sigue entrando y ve sus dominios, escaneos y recomendaciones en solo lectura. Con este cambio, al entrar solo ve «Elige tu plan». No se borra nada: al pagar vuelve a su consola tal como la dejó.</p>
+</header>
+
+<section class="sec">
+ <h2>Qué cambia para una cuenta sin plan</h2>
+ <div class="two">
+  <div class="card stack" style="display:grid;gap:8px"><h3>Hoy</h3>
+   <ul class="clean">
+    <li>Entra a Visión general, Recomendaciones, Prompts y el resto, sin escaneos nuevos.</li>
+    <li>Una franja naranja «Sin plan activo» y la tarjeta del menú le invitan a elegir plan.</li>
+    <li>La extensión de Chrome y el plugin de WordPress le siguen enseñando las cifras de su dominio.</li>
+   </ul>
+  </div>
+  <div class="card stack" style="display:grid;gap:8px"><h3>Con el cambio</h3>
+   <ul class="clean">
+    <li>Cualquier pantalla de un dominio lleva a «Elige tu plan», con sus dominios guardados a la vista.</li>
+    <li>Ajustes sigue abierto: cuenta, facturas de Stripe y borrar la cuenta.</li>
+    <li>La extensión y el plugin dicen «Tu cuenta no tiene un plan activo» en vez de enseñar cifras. El conector de Claude y ChatGPT ya lo hacía.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Las pantallas</h2>
+ <p>Lo marcado con borde naranja es texto o pieza nueva. El resto es la pantalla «Elige tu plan» que ya existe para las altas nuevas.</p>
+ <div class="legend"><i></i> cambia respecto a hoy</div>
+ <div class="tabs" role="tablist" aria-label="Pantallas">
+  <button role="tab" id="t-plan" aria-selected="true" aria-controls="p-plan">Elige tu plan (cuenta con datos)</button>
+  <button role="tab" id="t-pago" aria-selected="false" aria-controls="p-pago">Vuelta de Stripe</button>
+  <button role="tab" id="t-ext" aria-selected="false" aria-controls="p-ext">Extensión de Chrome</button>
+ </div>
+
+ <div class="stage" role="tabpanel" id="p-plan" aria-labelledby="t-plan">
+  <div><div class="cap">Móvil · 375</div>
+   <div class="phone"><div class="m"><div class="pad stack" style="padding-top:26px">
+    <span class="logo">Gen<em>Score</em></span>
+    <div class="chg stack">
+     <div class="h">Tu plan no está activo</div>
+     <p class="sub">Tus dominios y escaneos siguen guardados. Elige un plan para volver a tu consola y seguir escaneando.</p>
+     <div class="doms"><span>tuempresa.es</span><span>otramarca.com</span></div>
+    </div>
+    <div class="founder">Precio fundador para siempre: quedan N cuentas</div>
+    <div class="plans">
+     <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><div class="feat">5 dominios · ~100 prompts</div></div>
+     <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><div class="feat">1 dominio · ~25 prompts</div></div>
+    </div>
+    <span class="btn blue full chg">Pagar 69 €/mes y volver a mi consola</span>
+    <p class="muted center">IVA incluido · Sin permanencia · Pago seguro con Stripe</p>
+    <p class="muted center"><span class="chg">Ajustes de la cuenta</span> · Cerrar sesión</p>
+   </div></div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280 · pantalla completa, sin menú</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/dashboard/elegir-plan</span></div><div class="m">
+    <div class="pad stack" style="padding:30px 40px">
+     <div style="display:flex;justify-content:space-between"><span class="logo">Gen<em>Score</em></span><span class="lnk"><span class="chg">Ajustes de la cuenta</span> · Cerrar sesión</span></div>
+     <div class="center stack chg"><div class="h">Tu plan no está activo</div><p class="sub">Tus dominios y escaneos siguen guardados. Elige un plan para volver a tu consola y seguir escaneando.</p><div class="doms" style="justify-content:center"><span>tuempresa.es</span><span>otramarca.com</span></div></div>
+     <div class="founder center">Precio fundador para siempre: quedan N cuentas con precio especial</div>
+     <div class="dcols">
+      <div class="plan"><div class="pn">Starter</div><div class="price"><s>29 €</s>20 €<small>/mes</small></div><div class="feat">1 dominio · ~25 prompts</div></div>
+      <div class="plan sel"><div class="pn">Pro <span class="pill">Recomendado</span></div><div class="price"><s>99 €</s>69 €<small>/mes</small></div><div class="feat">5 dominios · ~100 prompts</div></div>
+      <div class="plan"><div class="pn">Agencia</div><div class="price"><small>desde</small> 299 €</div><div class="feat">A medida</div><span class="btn ghost sm">Hablar con nosotros</span></div>
+     </div>
+     <div class="center"><span class="btn blue chg" style="padding:11px 26px">Pagar 69 €/mes y volver a mi consola</span></div>
+     <p class="muted center">IVA incluido · Sin permanencia · Pago seguro con Stripe</p>
+    </div>
+   </div></div>
+  </div>
+ </div>
+
+ <div class="stage" role="tabpanel" id="p-pago" aria-labelledby="t-pago" hidden>
+  <div><div class="cap">Móvil · 375 · tras pagar</div>
+   <div class="phone"><div class="m"><div class="pad stack center" style="padding-top:60px;padding-bottom:60px">
+    <div class="ok">✓</div>
+    <div class="h">Ya tienes GenScore Pro</div>
+    <p class="sub chg">Tu consola vuelve a estar abierta, con tus dominios tal como los dejaste.</p>
+    <span class="btn blue full chg">Ir a mi consola</span>
+   </div></div></div>
+  </div>
+  <div style="min-width:0"><div class="cap">Escritorio · 1280 · tras pagar</div>
+   <div class="desk"><div class="bar"><i></i><i></i><i></i><span>genscore.es/dashboard/elegir-plan?checkout=success</span></div><div class="m">
+    <div class="pad stack center" style="padding:70px 40px">
+     <div class="ok">✓</div>
+     <div class="h">Ya tienes GenScore Pro</div>
+     <p class="sub chg">Tu consola vuelve a estar abierta, con tus dominios tal como los dejaste.</p>
+     <div><span class="btn blue chg" style="padding:11px 26px">Ir a mi consola</span></div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+
+ <div class="stage" role="tabpanel" id="p-ext" aria-labelledby="t-ext" hidden>
+  <div><div class="cap">Panel de la extensión · 360</div>
+   <div class="phone"><div class="m"><div class="pad stack" style="padding-top:22px">
+    <span class="logo">Gen<em>Score</em></span>
+    <div class="plan"><div class="pn">Optimización técnica · esta página</div><div class="feat">Sigue funcionando igual, con cuenta o sin ella.</div></div>
+    <div class="plan chg"><div class="pn">Puntuación GEO</div><div class="feat"><b>Tu cuenta no tiene un plan activo.</b> Tus datos siguen guardados; con un plan vuelves a verlos aquí y en la consola.</div><span class="btn ghost sm">Elegir plan</span></div>
+   </div></div></div>
+  </div>
+  <div class="card" style="display:grid;gap:10px;align-content:start"><h3>Textos de la extensión</h3>
+   <div class="tbl"><table>
+    <tr><th>Dónde</th><th>Hoy</th><th>Pasa a</th></tr>
+    <tr><td class="where">Botón sin sesión</td><td class="old"><span>Identifícate gratis</span></td><td class="new"><span>Identifícate en GenScore</span></td></tr>
+    <tr><td class="where">Tarjeta «Toda tu web»</td><td class="old">Las tres auditorías con cada punto de mejora, <span>gratis con tu cuenta</span>.</td><td class="new">Las tres auditorías con cada punto de mejora, <span>con tu cuenta de GenScore</span>.</td></tr>
+   </table></div>
+   <p style="color:var(--ink-3);font-size:13.5px">El plugin de WordPress enseña el mismo aviso en «Tu dominio», con un enlace informativo a /precios (en WordPress no se vende). La revisión de la página, los arreglos y los bots siguen siendo gratis sin cuenta.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec">
+ <h2>Lo que no cambia</h2>
+ <ul class="clean">
+  <li><b>Lo gratis sin cuenta:</b> los dos comprobadores, el informe gratis, la extensión y el plugin sin cuenta.</li>
+  <li><b>Pruebas en curso:</b> se respetan hasta su fecha, como decidiste el 2 de diciembre.</li>
+  <li><b>App de Android:</b> la misma pantalla, sin precios ni botón de pago, como ya pasa con las altas nuevas.</li>
+  <li><b>Admin:</b> la etiqueta «Free» pasa a «Sin plan».</li>
+ </ul>
+ <div class="card" style="display:grid;gap:8px"><h3>Pasos tuyos tras el merge</h3>
+  <ul class="clean">
+   <li>Sin migración: no hay nada que aplicar en Supabase.</li>
+   <li>Subir la extensión y el plugin nuevos a sus tiendas, cuando te venga bien. Mientras tanto, la versión vieja enseña un error genérico a las cuentas sin plan.</li>
+  </ul>
+ </div>
+</section>
+
+</div>
+<script>
+(function(){
+ var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+ function show(t){tabs.forEach(function(b){var on=b===t;b.setAttribute('aria-selected',on);document.getElementById(b.getAttribute('aria-controls')).hidden=!on;});}
+ tabs.forEach(function(b,i){
+  b.addEventListener('click',function(){show(b)});
+  b.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;e.preventDefault();var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();show(n);});
+ });
+})();
+</script>
+</body></html>

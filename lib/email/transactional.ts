@@ -403,12 +403,12 @@ export async function sendTrialEndedEmail(to: string, options: { idempotencyKey?
       ${eyebrow("Tu prueba ha terminado", "#5B6B82")}
       ${heading("Se acabaron tus 7 días de Pro")}
       ${paragraph(
-        "Tus 7 días de prueba de <b style=\"color:#0B1426;\">Pro</b> han terminado y tu cuenta ha pasado a <b style=\"color:#0B1426;\">solo lectura</b>. Tus dominios, escaneos y recomendaciones siguen ahí — no hemos borrado nada —, pero no se hacen escaneos nuevos."
+        "Tus 7 días de prueba de <b style=\"color:#0B1426;\">Pro</b> han terminado y tu cuenta se ha quedado <b style=\"color:#0B1426;\">sin plan</b>. Tus dominios, escaneos y recomendaciones se guardan (no hemos borrado nada), pero la consola queda cerrada y no se hacen escaneos nuevos."
       )}
-      ${paragraph("¿Te ha resultado útil ver cómo te menciona la IA? Elige un plan y volvemos a escanear desde donde lo dejaste.")}
+      ${paragraph("¿Te ha resultado útil ver cómo te menciona la IA? Elige un plan y vuelves a tu consola tal como la dejaste.")}
       ${button("https://www.genscore.es/dashboard/settings?openPlan=pro#plan", "Elegir plan")}
     `,
-        { preheader: "Tu cuenta está en solo lectura — tus datos siguen intactos." }
+        { preheader: "Tu cuenta no tiene plan: tus datos se guardan intactos." }
       )
     },
     options

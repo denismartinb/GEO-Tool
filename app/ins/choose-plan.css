@@ -2,7 +2,7 @@
 .ins-shell .app:has(.sc-chooseplan){grid-template-columns:1fr}
 .ins-shell .app:has(.sc-chooseplan) .side,.ins-shell .app:has(.sc-chooseplan) .ins-scrim{display:none}
 .ins-shell .main:has(.sc-chooseplan){grid-template-rows:1fr}
-.ins-shell .main:has(.sc-chooseplan) :is(.top,.mtop,.te-strip){display:none}
+.ins-shell .main:has(.sc-chooseplan) :is(.top,.mtop){display:none}
 .ins-shell .main:has(.sc-chooseplan) .pblur.t{top:0}
 .ins-shell .scroller:has(.sc-chooseplan) .page{max-width:none;padding:0;min-height:100%;display:flex;flex-direction:column}
 .ins-shell .scroller:has(.sc-chooseplan) .sc-chooseplan{flex:1}
@@ -11,7 +11,13 @@
 .ins .sc-chooseplan .wz-top{display:flex;align-items:center;gap:14px;height:64px;padding:0 28px;border-bottom:1px solid var(--rule-2);background:var(--surface)}
 .ins .sc-chooseplan .wz-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:-.02em}
 .ins .sc-chooseplan .wz-brand svg{width:20px;height:21px}
-.ins .sc-chooseplan .cpl-out{margin-left:auto}
+.ins .sc-chooseplan .cpl-out{margin-left:0}
+/* NO-FREE-CONSOLE-1 (log §477): Ajustes stays open without a plan, and an account with data sees its saved domains. */
+.ins .sc-chooseplan .cpl-set{margin-left:auto;color:var(--ink-2);font-size:13.5px;font-weight:500;text-decoration:none}
+.ins .sc-chooseplan .cpl-set:hover{color:var(--ink)}
+.ins .sc-chooseplan .cpl-set:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.ins .sc-chooseplan .cpl-doms{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:4px 0 0;padding:0;list-style:none}
+.ins .sc-chooseplan .cpl-doms li{font:500 12.5px/1 var(--mono);color:var(--ink-2);background:var(--surface-2);border:1px solid var(--rule);border-radius:99px;padding:6px 11px}
 .ins .sc-chooseplan .cpl-body{flex:1;width:100%;max-width:980px;margin:0 auto;padding:44px 40px 80px}
 .ins .sc-chooseplan h1{font-size:40px;text-wrap:balance}
 .ins .sc-chooseplan .cpl-head{text-align:center;display:grid;gap:12px;justify-items:center}
@@ -41,7 +47,8 @@
 @keyframes ins-cpl-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.ins .sc-chooseplan .cpl-spin{animation:none}}
 @media (max-width:760px){
- .ins .sc-chooseplan .wz-top{padding:0 16px;height:56px}
+ .ins .sc-chooseplan .wz-top{padding:0 16px;height:56px;gap:10px}
+ .ins .sc-chooseplan .cpl-set-l{display:none}
  .ins .sc-chooseplan .cpl-body{padding:26px 16px 48px}
  .ins .sc-chooseplan h1{font-size:28px}
  .ins .sc-chooseplan .cpl-plans{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}

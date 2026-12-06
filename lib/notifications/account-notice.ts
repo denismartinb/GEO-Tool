@@ -80,7 +80,7 @@ export function renderAccountNotice(notice: AccountNotice): RenderedAccountNotic
     }
     return {
       title: `Te quedan ${notice.daysLeft} días de Pro`,
-      body: `Después tu cuenta pasa a solo lectura y deja de escanear.${founderLine(notice.founderPrice)}`,
+      body: `Después tu consola se cierra y deja de escanear.${founderLine(notice.founderPrice)}`,
       targetLabel: null,
       href: ACCOUNT_NOTICE_HREF,
       icon: "clock",
@@ -95,10 +95,10 @@ export function renderAccountNotice(notice: AccountNotice): RenderedAccountNotic
     title:
       days !== null && days >= 1
         ? `Tu puntuación lleva ${days} ${days === 1 ? "día" : "días"} sin actualizarse`
-        : "Tu cuenta está en solo lectura",
+        : "Tu cuenta no tiene un plan activo",
     body:
       days !== null
-        ? `La IA cambia sus respuestas y lo que ves es de tu último escaneo. Activa Pro para volver a medir.${founderLine(notice.founderPrice)}`
+        ? `La IA cambia sus respuestas y tu último escaneo se queda guardado. Activa Pro para volver a medir.${founderLine(notice.founderPrice)}`
         : `Activa un plan para escanear tu web.${founderLine(notice.founderPrice)}`,
     targetLabel: null,
     href: ACCOUNT_NOTICE_HREF,

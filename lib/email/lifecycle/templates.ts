@@ -565,7 +565,7 @@ export async function sendTrialEndedOfferEmail(
     ? input.pro.promo
       ? "Si quieres retomarlo donde lo dejaste, el precio fundador sigue disponible mientras queden plazas:"
       : "Si quieres retomarlo donde lo dejaste, puedes volver a Pro cuando quieras:"
-    : `A partir de hoy ${domain ? `<b style="color:#0B1426;">${domain}</b>` : "tu dominio"} ya no se escanea: tus datos siguen aquí, pero no se actualizan. Si quieres seguir viendo cómo cambian las respuestas de la IA, vuelve cuando quieras:`;
+    : `A partir de hoy ${domain ? `<b style="color:#0B1426;">${domain}</b>` : "tu dominio"} ya no se escanea y la consola queda cerrada: tus datos se guardan, pero no se actualizan. Si quieres seguir viendo cómo cambian las respuestas de la IA, vuelve cuando quieras:`;
 
   const html = wrap(
     `

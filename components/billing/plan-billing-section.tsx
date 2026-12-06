@@ -199,7 +199,7 @@ export function PlanBillingSection({
           <div className="pf-ey">
             <span>Tu plan · facturación mensual</span>
             {planId === "free" ? (
-              <span className="badge b-warm">Solo lectura: sin escaneos nuevos</span>
+              <span className="badge b-warm">Sin plan: consola cerrada</span>
             ) : cancelAtDate ? (
               <span className="badge b-warm">Cancelada: activa hasta el {cancelAtDate}</span>
             ) : trialDaysLeft !== null ? (
@@ -244,7 +244,7 @@ export function PlanBillingSection({
               <div className="h">
                 <span>
                   Te quedan <b className="num">{trialDaysLeft} {trialDaysLeft === 1 ? "día" : "días"}</b> de tu prueba de 7.
-                  Después, tu cuenta pasa a solo lectura si no contratas antes.
+                  Después, tu consola se cierra si no contratas antes.
                 </span>
               </div>
               <div
@@ -293,7 +293,7 @@ export function PlanBillingSection({
           </div>
           {cancelAtDate && (
             <p className="pf-fp pf-cancel">
-              Mantienes acceso a {current.name} hasta el <b>{cancelAtDate}</b>; después tu cuenta pasará a solo lectura.
+              Mantienes acceso a {current.name} hasta el <b>{cancelAtDate}</b>; después tu consola se cerrará (tus datos se guardan).
               ¿Cambiaste de idea? Puedes reactivarla en el portal de Stripe.
             </p>
           )}

@@ -27,6 +27,14 @@ type Props = {
   founderRemaining?: number | null;
   cancelled?: boolean;
   planName?: string;
+  /**
+   * NO-FREE-CONSOLE-1 (log §477): the account's saved domains. Non-empty for
+   * an old trial or a cancelled subscription, whose console stays closed
+   * until it pays; empty for a brand-new account.
+   */
+  domains?: string[];
+  /** After paying: whether the account goes back to its domains or adds its first one. */
+  returning?: boolean;
   signOutAction: () => Promise<void>;
 };
 
@@ -47,6 +55,9 @@ export function ChoosePlan(props: Props) {
               </svg>
               GenScore
             </span>
+            <Link href="/dashboard/settings" className="cpl-set">
+              Ajustes<span className="cpl-set-l"> de la cuenta</span>
+            </Link>
             <form action={props.signOutAction} className="cpl-out">
               <button type="submit" className="btn ghost sm">
                 Cerrar sesión
@@ -70,11 +81,23 @@ function body(props: Props) {
             <Ic n="check" />
           </span>
           <h1>Ya tienes GenScore {props.planName}</h1>
-          <p>Añade tu dominio y lanzamos el primer escaneo.</p>
-          <Link href="/dashboard/projects/new" className="btn blue lg">
-            Añadir mi dominio
-            <Ic n="arrowr" sm />
-          </Link>
+          {props.returning ? (
+            <>
+              <p>Tu consola vuelve a estar abierta, con tus dominios tal como los dejaste.</p>
+              <Link href="/dashboard" className="btn blue lg">
+                Ir a mi consola
+                <Ic n="arrowr" sm />
+              </Link>
+            </>
+          ) : (
+            <>
+              <p>Añade tu dominio y lanzamos el primer escaneo.</p>
+              <Link href="/dashboard/projects/new" className="btn blue lg">
+                Añadir mi dominio
+                <Ic n="arrowr" sm />
+              </Link>
+            </>
+          )}
         </section>
       );
     case "activating":
@@ -96,8 +119,18 @@ function body(props: Props) {
     case "in-app":
       return (
         <section className="cpl-center">
-          <h1>Esta cuenta todavía no tiene un plan activo</h1>
-          <p>Cuando tenga un plan, aquí verás tus dominios y sus escaneos.</p>
+          {props.domains && props.domains.length > 0 ? (
+            <>
+              <h1>Esta cuenta no tiene un plan activo</h1>
+              <p>Tus dominios siguen guardados. Cuando tenga un plan, aquí volverás a verlos.</p>
+              <SavedDomains domains={props.domains} />
+            </>
+          ) : (
+            <>
+              <h1>Esta cuenta todavía no tiene un plan activo</h1>
+              <p>Cuando tenga un plan, aquí verás tus dominios y sus escaneos.</p>
+            </>
+          )}
         </section>
       );
     default:
@@ -105,7 +138,18 @@ function body(props: Props) {
   }
 }
 
-function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
+function SavedDomains({ domains }: { domains: string[] }) {
+  return (
+    <ul className="cpl-doms" aria-label="Tus dominios guardados">
+      {domains.map((d) => (
+        <li key={d}>{d}</li>
+      ))}
+    </ul>
+  );
+}
+
+function Picker({ offers, initialPlan, founderRemaining, cancelled, domains = [] }: Props) {
+  const returning = domains.length > 0;
   const [picked, setPicked] = useState<PendingPlanId>(initialPlan ?? "pro");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -135,11 +179,24 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
   return (
     <section className="cpl-pick">
       <div className="cpl-head">
-        <h1>Elige tu plan para empezar</h1>
-        <p>
-          Con el plan activo añades tu dominio y lanzamos el primer escaneo en
-          minutos.
-        </p>
+        {returning ? (
+          <>
+            <h1>Tu plan no está activo</h1>
+            <p>
+              Tus dominios y escaneos siguen guardados. Elige un plan para
+              volver a tu consola y seguir escaneando.
+            </p>
+            <SavedDomains domains={domains} />
+          </>
+        ) : (
+          <>
+            <h1>Elige tu plan para empezar</h1>
+            <p>
+              Con el plan activo añades tu dominio y lanzamos el primer escaneo
+              en minutos.
+            </p>
+          </>
+        )}
       </div>
       {founderRemaining !== null && founderRemaining !== undefined ? (
         <p className="cpl-founder">
@@ -201,7 +258,7 @@ function Picker({ offers, initialPlan, founderRemaining, cancelled }: Props) {
           onClick={pay}
           disabled={pending || !offer}
         >
-          {pending ? "Abriendo el pago…" : `Pagar ${price} €/mes y empezar`}
+          {pending ? "Abriendo el pago…" : `Pagar ${price} €/mes y ${returning ? "volver a mi consola" : "empezar"}`}
         </button>
         {error ? (
           <p className="feedback error" role="alert">

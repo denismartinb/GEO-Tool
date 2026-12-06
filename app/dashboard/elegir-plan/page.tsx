@@ -21,8 +21,12 @@ export const metadata: Metadata = consoleMetadata("Elige tu plan");
  *   asistente de nuevo dominio (aquí se registra la compra).
  * - Vuelta de Stripe antes de que llegue el webhook: «Activando tu plan…»,
  *   que se refresca solo.
- * - Con plan, sin `?checkout=`: a la consola. Sin plan pero con dominios: a
- *   Ajustes, donde ya se elige plan desde la consola de solo lectura.
+ * - Con plan, sin `?checkout=`: a la consola.
+ *
+ * NO-FREE-CONSOLE-1 (log §477): una cuenta sin plan CON dominios (prueba
+ * antigua o suscripción cancelada) también llega aquí, porque la consola de
+ * solo lectura se cierra. Ve sus dominios guardados y, al pagar, vuelve a su
+ * consola en vez de al asistente de nuevo dominio.
  */
 export default async function ChoosePlanPage({
   searchParams
@@ -33,18 +37,19 @@ export default async function ChoosePlanPage({
   const usage = await getUsageSummary();
   const checkout = params.checkout === "success" || params.checkout === "cancelled" ? params.checkout : null;
 
-  if (usage.planId !== "free") {
+  const domains = usage.activeProjects.map((p) => p.domain);
+  const returning = domains.length > 0;
+
+  if (!needsPlanChoice(usage)) {
     if (checkout === "success") {
       const planName = SELLABLE_PLANS.find((p) => p.id === usage.planId)?.name ?? "GenScore";
-      return <ChoosePlan state="paid" planName={planName} offers={[]} signOutAction={signOut} />;
+      return <ChoosePlan state="paid" planName={planName} returning={returning} offers={[]} signOutAction={signOut} />;
     }
     redirect("/dashboard");
   }
 
-  if (!needsPlanChoice(usage)) redirect("/dashboard/settings#plan");
-
   if (await isInApp()) {
-    return <ChoosePlan state="in-app" offers={[]} signOutAction={signOut} />;
+    return <ChoosePlan state="in-app" domains={domains} offers={[]} signOutAction={signOut} />;
   }
 
   if (checkout === "success") {
@@ -64,6 +69,7 @@ export default async function ChoosePlanPage({
     <ChoosePlan
       state="choose"
       offers={offers}
+      domains={domains}
       initialPlan={isPendingPlanId(params.plan) ? params.plan : null}
       founderRemaining={founder.planIds.length > 0 ? founder.remaining : null}
       cancelled={checkout === "cancelled"}

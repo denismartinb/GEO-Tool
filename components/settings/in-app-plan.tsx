@@ -11,10 +11,10 @@ export function InAppPlan({ usage }: { usage: UsageSummary }) {
   const days = usage.trialEndsAt
     ? Math.max(0, Math.ceil((new Date(usage.trialEndsAt).getTime() - Date.now()) / 86_400_000))
     : null;
-  const readOnly = usage.planId === "free";
-  const title = readOnly ? "Sin plan · solo lectura" : `Plan ${plan?.name ?? ""}`.trim();
-  const detail = readOnly
-    ? "Tu prueba ha terminado. Tus datos siguen aquí, pero los escaneos están en pausa."
+  const noPlan = usage.planId === "free";
+  const title = noPlan ? "Sin plan activo" : `Plan ${plan?.name ?? ""}`.trim();
+  const detail = noPlan
+    ? "Tus datos se guardan, pero la consola y los escaneos están en pausa."
     : days !== null
       ? `Prueba de Pro: te quedan ${days} ${days === 1 ? "día" : "días"}.`
       : "Suscripción activa.";
