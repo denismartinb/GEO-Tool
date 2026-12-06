@@ -12,7 +12,6 @@ import { DomainSwitcherPanel } from "@/components/ins/domain-switcher";
 import { ProjectFav } from "@/components/ins/project-fav";
 import { avatarStyle, initialsOf, planLabel, ShellDataProvider, useShellData, type ShellDataInput } from "@/components/ins/shell-context";
 import { InsSprite } from "@/components/ins/sprite";
-import { TrialEndedFirstEntry, TrialEndedPlanCard, TrialEndedStrip } from "@/components/ins/trial-ended";
 import { ToastProvider } from "@/components/ins/toasts";
 import "@/app/ins/dark.css";
 import {
@@ -132,8 +131,6 @@ function Frame({ banner, children }: { banner?: ReactNode; children: ReactNode }
             <BellButton variant="mobile" />
             <AccountAvatar />
           </header>
-          <TrialEndedStrip />
-          <TrialEndedFirstEntry />
           <div className="scroller dash-content" id="sc" ref={scRef}>
             <TabSub />
             {banner}
@@ -302,7 +299,6 @@ function Sidebar() {
           </div>
         ))}
       </nav>
-      <TrialEndedPlanCard />
       <div className="xo-bot">
         <button
           type="button"

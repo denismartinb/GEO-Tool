@@ -41,6 +41,6 @@ export function proVsFreeRows(): Array<{ label: string; pro: string; free: strin
     { label: "Escaneos", pro: pro.refresh, free: "Ninguno" },
     { label: "Motores de IA", pro: String(pro.engines), free: "—" },
     { label: "Dominios", pro: String(pro.projects), free: "Sin añadir nuevos" },
-    { label: "Tus datos", pro: "Al día", free: "Solo lectura" }
+    { label: "Tus datos", pro: "Al día", free: "Guardados, sin consola" }
   ];
 }

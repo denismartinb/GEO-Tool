@@ -17,7 +17,7 @@ export const ADMIN_ERROR_MESSAGES: Record<string, string> = {
   invalid_input: "Datos inválidos.",
   project_not_found: "Ese dominio no existe o está archivado.",
   recurring_free_plan_ineffective:
-    "Este dominio es Free: el barrido descarta los proyectos Free, así que activar el recurrente no tendría efecto.",
+    "Esta cuenta no tiene plan: el barrido descarta sus proyectos, así que activar el recurrente no tendría efecto.",
   recurring_requires_completed_scan: "Hace falta al menos un escaneo completado antes de activar el recurrente.",
   recurring_update_failed: "No se pudo guardar el cambio del escaneo recurrente.",
   coverage_plan_ineffective:
@@ -38,7 +38,7 @@ export const STATUS_FILTERS: Array<{ value: AdminUserStatus | "all"; label: stri
   { value: "all", label: "Todos" },
   { value: "trial", label: "En prueba" },
   { value: "paid", label: "De pago" },
-  { value: "free", label: "Free" },
+  { value: "free", label: "Sin plan" },
   { value: "trial_expired", label: "Prueba caducada" }
 ];
 
@@ -46,7 +46,7 @@ export const STATUS_LABEL: Record<AdminUserStatus, (row: AdminUserRow) => string
   trial: (row) => `Prueba · vence ${formatShortDate(row.trialEndsAt)}`,
   trial_expired: () => "Prueba caducada",
   paid: () => "De pago",
-  free: () => "Free"
+  free: () => "Sin plan"
 };
 
 export function formatShortDate(iso: string | null): string {
@@ -91,7 +91,7 @@ export function AutomationCell({ automation, kind }: { automation: AccountAutoma
       <span className="adm-frac-sep">/</span>
       <span className="adm-frac-total">{automation.totalProjects}</span>
       {inert > 0 ? (
-        <span className="adm-inert" title="El barrido descarta los proyectos de plan Free, así que el interruptor no surte efecto">
+        <span className="adm-inert" title="El barrido descarta los proyectos de cuentas sin plan, así que el interruptor no surte efecto">
           {inert} sin efecto
         </span>
       ) : null}
@@ -114,7 +114,7 @@ export function ProjectAutomationLine({ automation }: { automation: ProjectAutom
 
   const bits: string[] = [];
   if (automation.recurringScansEffective) bits.push("escaneo recurrente");
-  else if (automation.recurringScansEnabled) bits.push("recurrente sin efecto (Free)");
+  else if (automation.recurringScansEnabled) bits.push("recurrente sin efecto (sin plan)");
   else bits.push("sin recurrente");
   // Las dos mitades por separado: sólo la de cobertura gasta LLM.
   bits.push(automation.coverageAuditEnabled ? "auditoría IA" : "sin auditoría IA");

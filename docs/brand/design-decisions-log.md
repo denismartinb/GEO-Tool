@@ -30160,3 +30160,20 @@ Pasada de la rutina de blog. Artículo `agentes-de-ia-que-visitan-tu-web` (clust
 **Regla de premisa.** No se retira ningún camino de recuperación: quien no paga ve «Elige tu plan» con su salida a Stripe, a `/demo` o a cerrar sesión; quien cancela en Stripe vuelve a la misma pantalla con «No se ha hecho ningún cargo».
 
 **Pendiente.** Denis: aplicar 0050 el día del merge; subir la extensión 1.5.4 (Chrome y Edge) y la ficha de la tienda; el próximo zip del plugin lleva el texto nuevo. Propuestos y sin hacer: correo a quien se registra y no contrata, y reordenar el embudo de `/admin/panel` (registro → checkout → pago).
+
+## §477 NO-FREE-CONSOLE-1: sin plan activo no hay consola, ni siquiera en solo lectura (2026-12-06)
+
+**Qué pidió Denis.** «Quiero eliminar el plan free.» No quedaba ningún plan Free a la venta (§243, §476): lo que quedaba era el estado `free`, la cuenta sin plan, que con dominios (prueba antigua terminada o suscripción cancelada) seguía entrando a su consola en solo lectura. Era la última forma de usar GenScore sin pagar. Denis eligió «Cerrar la consola sin plan» frente a «solo limpiar textos» y aprobó la maqueta (`docs/design-reference/no-free-console-1/propuesta.html`, https://claude.ai/artifact/6mUNjH4e6fnUeCZnfEy6Ay).
+
+**Qué se decidió.**
+- `needsPlanChoice` pasa a ser sólo «plan efectivo `free`», con o sin dominios (sustituye a «una cuenta free con datos sigue en solo lectura» de §476 y §243). La aplican `/dashboard`, `/dashboard/projects/new`, `/dashboard/domains`, `/dashboard/notifications` y un layout nuevo en `app/dashboard/projects/[projectId]/` que cubre todas las pantallas de un dominio, con `redirectWithoutPlan` (`lib/billing/require-plan.ts`).
+- Sigue abierto sin plan: «Elige tu plan» y Ajustes (cuenta, facturas en el portal de Stripe, borrar la cuenta, cambiar de plan). La pantalla lleva «Ajustes de la cuenta» junto a «Cerrar sesión».
+- «Elige tu plan» con dominios dice «Tu plan no está activo», enseña los dominios guardados y el botón «Pagar X €/mes y volver a mi consola»; tras pagar, «Ir a mi consola» en vez de «Añadir mi dominio». Dentro de la app de Android, el mismo aviso sin precios.
+- No se borra nada y no hay migración.
+- Se retiran la franja «Sin plan activo», el aviso de primera entrada y la tarjeta del menú (`components/ins/trial-ended.tsx`, `app/ins/trial-ended.css`, `trialEndedOffers`): describían una consola de solo lectura que ya no existe.
+- `/api/ext/project` responde 402 `plan_required` a una cuenta sin plan, como ya hacían el MCP y `/informe`. Extensión 1.5.5: «Tu cuenta no tiene un plan activo» con «Elegir plan»; además, «Identifícate gratis» y «gratis con tu cuenta» dejan de prometer una cuenta gratis. Plugin de WordPress: estado `no_plan` con enlace informativo a `/precios` (sin vender dentro de WordPress); sale con la próxima versión del plugin.
+- Textos de «solo lectura» como acceso: correo de fin de prueba, correo de fin de prueba con oferta, tabla Pro frente a sin plan, avisos de la campana, sección Plan de Ajustes, plan `free` de `PLANS`, Plan dentro de la app y aviso del MCP. En admin, «Free» pasa a «Sin plan».
+
+**Regla de premisa (se retira un camino).** La consola de solo lectura era la forma de ver los datos sin pagar. Premisa: quien no tiene plan puede contratar desde «Elige tu plan» (Stripe Checkout) o desde Ajustes, y sus datos vuelven intactos al pagar. Lo verifica hoy `createCheckoutSession` con sus tests y la vuelta `?checkout=success` de la pantalla. Si Stripe falla, la pantalla enseña el error del pago y la salida es `soporte@genscore.es`; la cuenta no pierde datos.
+
+**Pendiente.** Denis: subir la extensión 1.5.5 (Chrome y Edge). El plugin lleva el estado nuevo en su próximo zip. Hasta entonces, la extensión 1.5.4 enseña «No hemos podido leer tu dominio» a una cuenta sin plan.

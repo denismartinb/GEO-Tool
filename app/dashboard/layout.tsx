@@ -23,14 +23,11 @@ import "@/app/ins/settings.css";
 import "@/app/ins/plan-modal.css";
 import "@/app/ins/agents.css";
 import "@/app/ins/errors.css";
-import "@/app/ins/trial-ended.css";
 import "@/app/ins/choose-plan.css";
 import "@/app/ins/page-template.css";
 import "@/app/ins/skeleton.css";
 import { cookies } from "next/headers";
 import { APP_MODE_COOKIE, APP_MODE_COOKIE_VALUE } from "@/lib/app-mode";
-import { SELLABLE_PLANS, resolveShownPromoPrice } from "@/app/pricing/plans-data";
-import { getActivePromoPlanIds } from "@/lib/stripe";
 import { getWorkspaceCounters } from "@/lib/project-workspace";
 import { requireUser } from "@/lib/auth";
 import { getAccountRole } from "@/lib/account-role";
@@ -122,22 +119,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
   const role = await getAccountRole();
   const overage = role === "admin" ? await getDomainOverage() : null;
 
-  // CONSOLE-INSTRUMENTO-1 F8b (log §367): what an account with no plan is
-  // offered. The founder price is only quoted when the real Stripe coupon is
-  // active with slots left (same gate as Ajustes and /precios).
-  const trialEndedOffers =
-    plan.id === "free"
-      ? await (async () => {
-          const promoPlanIds = await getActivePromoPlanIds();
-          return SELLABLE_PLANS.filter((p) => p.id === "starter" || p.id === "pro").map((p) => ({
-            id: p.id,
-            name: p.name,
-            price: p.price,
-            promoPrice: resolveShownPromoPrice({ plan: p, promoPlanIds })?.price ?? null,
-            note: `${p.meter.engines} motores`
-          }));
-        })()
-      : [];
 
   return (
     <>
@@ -193,7 +174,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
             planProjectCap: plan.caps.projects,
             onTrial: accountNoticeFull?.kind === "trial",
             inApp,
-            trialEndedOffers,
             signOutAction: signOut
           }}
           notifications={notifications}

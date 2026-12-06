@@ -165,7 +165,7 @@ describe("MCP-CONVERSATIONAL-QA-1 nivel A", () => {
     chk("S-expired-public", "S", "chatgpt: expired token still serves public tool", r.status === 200 && !r.isError);
     reset("free", "ok");
     r = await callTool("claude", "ver_recomendaciones", { dominio: "genscore.es" });
-    chk("S-denied", "S", "read-only account: notice, no data", has(r.text, "solo lectura") && !has(r.text, /Publica una FAQ/));
+    chk("S-denied", "S", "read-only account: notice, no data", has(r.text, "no comparte") && !has(r.text, /Publica una FAQ/));
     for (const f of ["timeout", "internal"]) {
       reset(f, "ok");
       for (const p of ["claude", "chatgpt"] as const) {

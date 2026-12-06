@@ -52,6 +52,6 @@ describe("console page template", () => {
 
   it("the template sheet loads after the screen sheets", () => {
     const layout = read("app/dashboard/layout.tsx");
-    expect(layout.indexOf("app/ins/page-template.css")).toBeGreaterThan(layout.indexOf("app/ins/trial-ended.css"));
+    expect(layout.indexOf("app/ins/page-template.css")).toBeGreaterThan(layout.indexOf("app/ins/choose-plan.css"));
   });
 });

@@ -385,7 +385,7 @@
   var AC = D.account || {};
   S.acct = AC.data || { state: AC.connected ? "loading" : "off" };
   function acctOn() { return S.acct.state === "connected"; }
-  function acctLinked() { return ["connected", "not_found", "loading", "error"].indexOf(S.acct.state) >= 0; }
+  function acctLinked() { return ["connected", "not_found", "no_plan", "loading", "error"].indexOf(S.acct.state) >= 0; }
   function appUrl(path, content) { return D.links.app + path + (path.indexOf("?") >= 0 ? "&" : "?") + "utm_source=wordpress&utm_medium=plugin&utm_campaign=wp-plugin&utm_content=" + content; }
   function projPath(sub) {
     var P = S.acct.project, C = S.acct.context;
@@ -414,6 +414,8 @@
     var st = S.acct.state;
     if (st === "loading") return domLyr("leyendo tu cuenta") + '<div class="gs-card gs-pending"><span class="gs-spin"></span><p>Leyendo las cifras de ' + esc(D.site.domain) + " en GenScore…</p></div>";
     if (st === "error") return domLyr("tu cuenta de GenScore") + '<div class="gs-card"><p>No hemos podido leer tu cuenta de GenScore ahora mismo.</p><div class="gs-acts"><button class="gs-btn gs-line gs-sm" data-act="acct-reload">Volver a intentarlo</button></div></div>';
+    /* NO-FREE-CONSOLE-1 (log §477): no plan, no figures; only an informative link to /precios (no sales inside WordPress) */
+    if (st === "no_plan") return domLyr("tu cuenta de GenScore") + '<div class="gs-card"><p>Tu cuenta de GenScore no tiene un plan activo, así que no comparte sus cifras. Tus datos siguen guardados.</p><div class="gs-acts">' + ext(appUrl("/precios", "sin-plan"), "Ver planes", "gs-btn gs-line gs-sm") + "</div></div>";
     var C = S.acct.context || {}, n = (C.domains || []).length, full = C.domainCap != null && n >= C.domainCap;
     var btn = full ? ext(appUrl("/dashboard/settings#plan", "plan-lleno"), "Ver tu plan", "gs-btn gs-line") : ext(appUrl("/dashboard/projects/new?dominio=" + encodeURIComponent(D.site.domain), "anadir-dominio"), "Añadir <b>&nbsp;" + esc(D.site.domain) + "</b>");
     return domLyr("tu cuenta de GenScore") + '<div class="gs-card"><p>Tu cuenta no tiene <b>' + esc(D.site.domain) + "</b>. Añádelo para ver aquí sus cifras.</p>" + (full ? '<p class="gs-more">Tu plan ya tiene todos sus dominios ocupados.</p>' : "") + '<div class="gs-acts">' + btn + "</div></div>";
